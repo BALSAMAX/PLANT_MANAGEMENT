@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_balsamax_recepcion" model="ir.sequence">
+        <field name="name">Lote de madera verde</field>
+        <field name="code">balsamax.recepcion</field>
+        <field name="prefix">MV-%(year)s-</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_balsamax_anticipo" model="ir.sequence">
+        <field name="name">Anticipo a proveedor de balsa</field>
+        <field name="code">balsamax.anticipo</field>
+        <field name="prefix">ANT-%(year)s-</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

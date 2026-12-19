@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Madera verde -->
+    <record id="cat_mv_primera" model="balsamax.categoria.madera">
+        <field name="name">Primera</field><field name="code">MV-1</field>
+        <field name="etapa">verde</field><field name="sequence">1</field>
+    </record>
+    <record id="cat_mv_segunda" model="balsamax.categoria.madera">
+        <field name="name">Segunda</field><field name="code">MV-2</field>
+        <field name="etapa">verde</field><field name="sequence">2</field>
+    </record>
+    <!-- Taller (según reporte de inventario de producción 2026) -->
+    <record id="cat_tl_r8" model="balsamax.categoria.madera">
+        <field name="name">Plantillado R8</field><field name="code">TL-R8</field>
+        <field name="etapa">taller</field><field name="sequence">1</field>
+    </record>
+    <record id="cat_tl_liviano" model="balsamax.categoria.madera">
+        <field name="name">Plantillado liviano</field><field name="code">TL-LIV</field>
+        <field name="etapa">taller</field><field name="sequence">2</field>
+    </record>
+    <record id="cat_tl_pesado" model="balsamax.categoria.madera">
+        <field name="name">Plantillado pesado</field><field name="code">TL-PES</field>
+        <field name="etapa">taller</field><field name="sequence">3</field>
+    </record>
+    <record id="cat_tl_resaneo" model="balsamax.categoria.madera">
+        <field name="name">Resaneo</field><field name="code">TL-RES</field>
+        <field name="etapa">taller</field><field name="sequence">4</field>
+    </record>
+    <record id="cat_tl_rechazo" model="balsamax.categoria.madera">
+        <field name="name">Rechazo A.F. / no conforme</field><field name="code">TL-RCH</field>
+        <field name="etapa">taller</field><field name="sequence">5</field>
+        <field name="es_aprovechable" eval="False"/>
+    </record>
+    <!-- Bloques -->
+    <record id="cat_bl_estandar" model="balsamax.categoria.madera">
+        <field name="name">Bloque estándar</field><field name="code">BL-STD</field>
+        <field name="etapa">bloque</field><field name="sequence">1</field>
+    </record>
+    <record id="cat_bl_liviano" model="balsamax.categoria.madera">
+        <field name="name">Bloque liviano</field><field name="code">BL-LIV</field>
+        <field name="etapa">bloque</field><field name="sequence">2</field>
+    </record>
+</odoo>

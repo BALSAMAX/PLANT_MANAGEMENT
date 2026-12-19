@@ -1,0 +1,21 @@
+{
+    "name": "BALSAMAX - Base",
+    "summary": "Configuración base de la planta de balsa: cámaras, categorías de madera, proveedores y permisos",
+    "version": "20.0.1.0.0",
+    "category": "Manufacturing",
+    "author": "BALSAMAX S.A.S.",
+    "website": "https://github.com/BALSAMAX/plant_management",
+    "license": "LGPL-3",
+    "depends": ["base", "mail"],
+    "data": [
+        "security/balsamax_security.xml",
+        "security/ir.model.access.csv",
+        "data/categoria_madera_data.xml",
+        "views/menus.xml",
+        "views/camara_views.xml",
+        "views/categoria_madera_views.xml",
+        "views/res_partner_views.xml",
+    ],
+    "application": True,
+    "installable": True,
+}

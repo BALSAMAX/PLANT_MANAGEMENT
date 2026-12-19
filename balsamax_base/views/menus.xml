@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_balsamax_root" name="BALSAMAX" sequence="30"
+              groups="group_balsamax_user"/>
+    <menuitem id="menu_balsamax_operaciones" name="Operaciones"
+              parent="menu_balsamax_root" sequence="10"/>
+    <menuitem id="menu_balsamax_reportes" name="Reportes"
+              parent="menu_balsamax_root" sequence="80"/>
+    <menuitem id="menu_balsamax_config" name="Configuración"
+              parent="menu_balsamax_root" sequence="90"
+              groups="group_balsamax_manager"/>
+</odoo>

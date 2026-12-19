@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_recepcion_user,recepcion user,model_balsamax_recepcion,balsamax_base.group_balsamax_user,1,1,1,0
+access_recepcion_manager,recepcion manager,model_balsamax_recepcion,balsamax_base.group_balsamax_manager,1,1,1,1
+access_anticipo_user,anticipo user,model_balsamax_anticipo,balsamax_base.group_balsamax_user,1,0,0,0
+access_anticipo_manager,anticipo manager,model_balsamax_anticipo,balsamax_base.group_balsamax_manager,1,1,1,1
+access_aplicacion_user,aplicacion user,model_balsamax_anticipo_aplicacion,balsamax_base.group_balsamax_user,1,1,1,1
+access_aplicacion_manager,aplicacion manager,model_balsamax_anticipo_aplicacion,balsamax_base.group_balsamax_manager,1,1,1,1

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="balsamax_categoria_madera_view_list" model="ir.ui.view">
+        <field name="name">balsamax.categoria.madera.list</field>
+        <field name="model">balsamax.categoria.madera</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="etapa"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="es_aprovechable"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="balsamax_categoria_madera_view_search" model="ir.ui.view">
+        <field name="name">balsamax.categoria.madera.search</field>
+        <field name="model">balsamax.categoria.madera</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="code"/>
+                <group>
+                    <filter name="group_etapa" string="Etapa" context="{'group_by': 'etapa'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="balsamax_categoria_madera_action" model="ir.actions.act_window">
+        <field name="name">Categorías de madera</field>
+        <field name="res_model">balsamax.categoria.madera</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'search_default_group_etapa': 1}</field>
+    </record>
+
+    <menuitem id="menu_balsamax_categoria_madera" name="Categorías de madera"
+              parent="menu_balsamax_config" action="balsamax_categoria_madera_action" sequence="20"/>
+</odoo>

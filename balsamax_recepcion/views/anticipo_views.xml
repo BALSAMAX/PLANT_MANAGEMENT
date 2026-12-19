@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="balsamax_anticipo_view_list" model="ir.ui.view">
+        <field name="name">balsamax.anticipo.list</field>
+        <field name="model">balsamax.anticipo</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'cancelado'" decoration-info="state == 'borrador'">
+                <field name="name"/>
+                <field name="fecha"/>
+                <field name="partner_id"/>
+                <field name="referencia"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="monto" sum="Total"/>
+                <field name="monto_aplicado" sum="Total"/>
+                <field name="saldo" sum="Total"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'borrador'" decoration-success="state == 'confirmado'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="balsamax_anticipo_view_form" model="ir.ui.view">
+        <field name="name">balsamax.anticipo.form</field>
+        <field name="model">balsamax.anticipo</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirmar" type="object" string="Confirmar"
+                            class="btn-primary" invisible="state != 'borrador'"/>
+                    <button name="action_cancelar" type="object" string="Cancelar"
+                            invisible="state == 'cancelado'"/>
+                    <button name="action_volver_borrador" type="object" string="Volver a borrador"
+                            invisible="state != 'cancelado'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="borrador,confirmado"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="fecha" readonly="state != 'borrador'"/>
+                            <field name="partner_id" readonly="state != 'borrador'"/>
+                            <field name="referencia" readonly="state != 'borrador'"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="monto" readonly="state != 'borrador'"/>
+                            <field name="monto_aplicado"/>
+                            <field name="saldo" class="fw-bold"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Aplicado en recepciones" name="aplicaciones">
+                            <field name="aplicacion_ids" readonly="1">
+                                <list>
+                                    <field name="recepcion_id"/>
+                                    <field name="fecha_recepcion"/>
+                                    <field name="currency_id" column_invisible="True"/>
+                                    <field name="monto" sum="Total"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Observaciones" name="notas">
+                            <field name="note"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="balsamax_anticipo_view_search" model="ir.ui.view">
+        <field name="name">balsamax.anticipo.search</field>
+        <field name="model">balsamax.anticipo</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="referencia"/>
+                <filter name="con_saldo" string="Con saldo por aplicar"
+                        domain="[('state', '=', 'confirmado'), ('saldo', '>', 0)]"/>
+                <filter name="confirmado" string="Confirmados" domain="[('state', '=', 'confirmado')]"/>
+                <separator/>
+                <filter name="fecha" string="Fecha" date="fecha"/>
+                <group>
+                    <filter name="group_partner" string="Proveedor" context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="balsamax_anticipo_action" model="ir.actions.act_window">
+        <field name="name">Anticipos a proveedores</field>
+        <field name="res_model">balsamax.anticipo</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Registre los anticipos entregados a proveedores de balsa</p>
+            <p>Luego se descuentan en cada recepción de madera.</p>
+        </field>
+    </record>
+</odoo>

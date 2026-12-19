@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_recepcion" model="ir.actions.report">
+        <field name="name">Comprobante de recepción</field>
+        <field name="model">balsamax.recepcion</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">balsamax_recepcion.report_recepcion</field>
+        <field name="report_file">balsamax_recepcion.report_recepcion</field>
+        <field name="print_report_name">'Recepcion - %s' % object.name</field>
+        <field name="binding_model_id" ref="model_balsamax_recepcion"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_recepcion_document">
+        <t t-call="web.external_layout">
+            <div class="page">
+                <h2>Comprobante de recepción de madera verde</h2>
+                <h3 t-field="o.name"/>
+                <div class="row mt-3 mb-3">
+                    <div class="col-6">
+                        <strong>Proveedor:</strong> <span t-field="o.partner_id"/><br/>
+                        <strong>Cédula/RUC:</strong> <span t-field="o.partner_id.vat"/><br/>
+                        <strong>Código MAG/SPF:</strong> <span t-field="o.partner_id.balsa_codigo_mag"/>
+                    </div>
+                    <div class="col-6">
+                        <strong>Fecha:</strong> <span t-field="o.fecha"/><br/>
+                        <strong>Guía SPF:</strong> <span t-field="o.guia_spf"/><br/>
+                        <strong>Placa / chofer:</strong> <span t-field="o.placa"/> <span t-field="o.chofer"/>
+                    </div>
+                </div>
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Calidad</th>
+                            <th class="text-end">BFT</th>
+                            <th class="text-end">Precio USD/BFT</th>
+                            <th class="text-end">Valor</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Primera</td>
+                            <td class="text-end"><span t-field="o.bft_primera"/></td>
+                            <td class="text-end"><span t-field="o.precio_primera"/></td>
+                            <td class="text-end"><span t-field="o.monto_primera"/></td>
+                        </tr>
+                        <tr>
+                            <td>Segunda</td>
+                            <td class="text-end"><span t-field="o.bft_segunda"/></td>
+                            <td class="text-end"><span t-field="o.precio_segunda"/></td>
+                            <td class="text-end"><span t-field="o.monto_segunda"/></td>
+                        </tr>
+                        <tr class="fw-bold">
+                            <td>Total</td>
+                            <td class="text-end"><span t-field="o.bft_total"/></td>
+                            <td class="text-end"><span t-field="o.precio_promedio"/></td>
+                            <td class="text-end"><span t-field="o.monto_total"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <table class="table table-sm w-50 ms-auto">
+                    <tr><td>Anticipos aplicados</td><td class="text-end"><span t-field="o.monto_anticipo"/></td></tr>
+                    <tr class="fw-bold"><td>Saldo a pagar</td><td class="text-end"><span t-field="o.saldo_pagar"/></td></tr>
+                </table>
+                <p t-if="o.note"><strong>Observaciones:</strong> <span t-field="o.note"/></p>
+                <div class="row" style="margin-top: 80px;">
+                    <div class="col-6 text-center">
+                        ______________________________<br/>
+                        Recibido por: <span t-field="o.recibido_por"/>
+                    </div>
+                    <div class="col-6 text-center">
+                        ______________________________<br/>
+                        Entregado por: <span t-field="o.partner_id"/>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_recepcion">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="balsamax_recepcion.report_recepcion_document"/>
+            </t>
+        </t>
+    </template>
+</odoo>

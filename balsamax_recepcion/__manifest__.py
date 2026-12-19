@@ -1,0 +1,21 @@
+{
+    "name": "BALSAMAX - Recepción de madera verde",
+    "summary": "Recepción de madera verde con guía SPF, BFT primera/segunda, precios y anticipos a proveedores",
+    "version": "20.0.1.0.0",
+    "category": "Manufacturing",
+    "author": "BALSAMAX S.A.S.",
+    "website": "https://github.com/BALSAMAX/plant_management",
+    "license": "LGPL-3",
+    "depends": ["balsamax_base"],
+    "data": [
+        "security/ir.model.access.csv",
+        "security/recepcion_rules.xml",
+        "data/ir_sequence_data.xml",
+        "report/recepcion_report.xml",
+        "views/recepcion_views.xml",
+        "views/anticipo_views.xml",
+        "views/res_partner_views.xml",
+        "views/menus.xml",
+    ],
+    "installable": True,
+}

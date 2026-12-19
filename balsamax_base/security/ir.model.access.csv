@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_camara_user,camara user,model_balsamax_camara,group_balsamax_user,1,0,0,0
+access_camara_manager,camara manager,model_balsamax_camara,group_balsamax_manager,1,1,1,1
+access_categoria_user,categoria user,model_balsamax_categoria_madera,group_balsamax_user,1,0,0,0
+access_categoria_manager,categoria manager,model_balsamax_categoria_madera,group_balsamax_manager,1,1,1,1
