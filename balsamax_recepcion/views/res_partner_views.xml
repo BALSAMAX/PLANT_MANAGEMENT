@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_balsamax_recepcion" model="ir.ui.view">
+        <field name="name">res.partner.form.balsamax.recepcion</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="balsamax_base.view_partner_form_balsamax"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_ver_recepciones_balsa" type="object" class="oe_stat_button"
+                        icon="fa-tree" invisible="not balsa_proveedor"
+                        groups="balsamax_base.group_balsamax_user">
+                    <field name="balsa_recepcion_count" widget="statinfo" string="Recepciones"/>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='balsa_zona']" position="after">
+                <field name="balsa_precio_bft" invisible="not balsa_proveedor"/>
+                <field name="balsa_bft_recibido" invisible="not balsa_proveedor"
+                       groups="balsamax_base.group_balsamax_user"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

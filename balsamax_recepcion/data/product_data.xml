@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="producto_madera_verde" model="product.product">
+        <field name="name">Madera de balsa verde (BFT)</field>
+        <field name="default_code">MV-BALSA</field>
+        <field name="type">consu</field>
+        <field name="sale_ok" eval="False"/>
+        <field name="purchase_ok" eval="True"/>
+    </record>
+    <record id="base.main_company" model="res.company">
+        <field name="balsa_producto_id" ref="producto_madera_verde"/>
+    </record>
+</odoo>

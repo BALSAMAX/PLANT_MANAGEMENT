@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_balsamax_entrega_taller" model="ir.sequence">
+        <field name="name">Acta de entrega al taller</field>
+        <field name="code">balsamax.entrega.taller</field>
+        <field name="prefix">ACTA-%(range_year)s-</field>
+        <field name="padding">4</field>
+        <field name="use_date_range" eval="True"/>
+        <field name="company_id" eval="False"/>
+    </record>
+    <!-- Cámaras 1 a 20 de la planta. Revise capacidad y uso en Configuración ▸ Cámaras. -->
+    <record id="camara_01" model="balsamax.camara">
+        <field name="name">Cámara 1</field>
+        <field name="code">1</field>
+        <field name="sequence">1</field>
+        <field name="tipo">secado</field>
+    </record>
+    <record id="camara_02" model="balsamax.camara">
+        <field name="name">Cámara 2</field>
+        <field name="code">2</field>
+        <field name="sequence">2</field>
+        <field name="tipo">secado</field>
+    </record>
+    <record id="camara_03" model="balsamax.camara">
+        <field name="name">Cámara 3</field>
+        <field name="code">3</field>
+        <field name="sequence">3</field>
+        <field name="tipo">secado</field>
+    </record>
+    <record id="camara_04" model="balsamax.camara">
+        <field name="name">Cámara 4</field>
+        <field name="code">4</field>
+        <field name="sequence">4</field>
+        <field name="tipo">secado</field>
+    </record>
+    <record id="camara_05" model="balsamax.camara">
+        <field name="name">Cámara 5</field>
+        <field name="code">5</field>
+        <field name="sequence">5</field>
+        <field name="tipo">secado</field>
+    </record>
+    <record id="camara_06" model="balsamax.camara">
+        <field name="name">Cámara 6</field>
+        <field name="code">6</field>
+        <field name="sequence">6</field>
+        <field name="tipo">secado</field>
+    </record>
+    <record id="camara_07" model="balsamax.camara">
+        <field name="name">Cámara 7</field>
+        <field name="code">7</field>
+        <field name="sequence">7</field>
+        <field name="tipo">secado</field>
+    </record>
+    <record id="camara_08" model="balsamax.camara">
+        <field name="name">Cámara 8</field>
+        <field name="code">8</field>
+        <field name="sequence">8</field>
+        <field name="tipo">secado</field>
+    </record>
+    <record id="camara_09" model="balsamax.camara">
+        <field name="name">Cámara 9</field>
+        <field name="code">9</field>
+        <field name="sequence">9</field>
+        <field name="tipo">secado</field>
+    </record>
+    <record id="camara_10" model="balsamax.camara">
+        <field name="name">Cámara 10</field>
+        <field name="code">10</field>
+        <field name="sequence">10</field>
+        <field name="tipo">secado</field>
+    </record>
+    <record id="camara_11" model="balsamax.camara">
+        <field name="name">Cámara 11</field>
+        <field name="code">11</field>
+        <field name="sequence">11</field>
+        <field name="tipo">secado</field>
+    </record>
+    <record id="camara_12" model="balsamax.camara">
+        <field name="name">Cámara 12</field>
+        <field name="code">12</field>
+        <field name="sequence">12</field>
+        <field name="tipo">secado</field>
+    </record>
+    <record id="camara_13" model="balsamax.camara">
+        <field name="name">Cámara 13</field>
+        <field name="code">13</field>
+        <field name="sequence">13</field>
+        <field name="tipo">secado</field>
+    </record>
+    <record id="camara_14" model="balsamax.camara">
+        <field name="name">Cámara 14</field>
+        <field name="code">14</field>
+        <field name="sequence">14</field>
+        <field name="tipo">secado</field>
+    </record>
+    <record id="camara_15" model="balsamax.camara">
+        <field name="name">Cámara 15</field>
+        <field name="code">15</field>
+        <field name="sequence">15</field>
+        <field name="tipo">secado</field>
+    </record>
+    <record id="camara_16" model="balsamax.camara">
+        <field name="name">Cámara 16</field>
+        <field name="code">16</field>
+        <field name="sequence">16</field>
+        <field name="tipo">secado</field>
+    </record>
+    <record id="camara_17" model="balsamax.camara">
+        <field name="name">Cámara 17</field>
+        <field name="code">17</field>
+        <field name="sequence">17</field>
+        <field name="tipo">secado</field>
+    </record>
+    <record id="camara_18" model="balsamax.camara">
+        <field name="name">Cámara 18</field>
+        <field name="code">18</field>
+        <field name="sequence">18</field>
+        <field name="tipo">secado</field>
+    </record>
+    <record id="camara_19" model="balsamax.camara">
+        <field name="name">Cámara 19</field>
+        <field name="code">19</field>
+        <field name="sequence">19</field>
+        <field name="tipo">secado</field>
+    </record>
+    <record id="camara_20" model="balsamax.camara">
+        <field name="name">Cámara 20</field>
+        <field name="code">20</field>
+        <field name="sequence">20</field>
+        <field name="tipo">secado</field>
+    </record>
+</odoo>

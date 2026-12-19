@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_balsamax_recepcion" name="Recepción de madera verde"
+              parent="balsamax_base.menu_balsamax_operaciones"
+              action="balsamax_recepcion_action" sequence="10"/>
+    <menuitem id="menu_balsamax_bulto" name="Bultos / etiquetas"
+              parent="balsamax_base.menu_balsamax_operaciones"
+              action="balsamax_bulto_action" sequence="20"/>
+    <menuitem id="menu_balsamax_recepcion_analisis" name="Madera verde recibida"
+              parent="balsamax_base.menu_balsamax_reportes"
+              action="balsamax_recepcion_analisis_action" sequence="10"/>
+    <menuitem id="menu_balsamax_param" name="Parámetros de calificación"
+              parent="balsamax_base.menu_balsamax_config"
+              action="balsamax_company_param_action" sequence="30"/>
+</odoo>

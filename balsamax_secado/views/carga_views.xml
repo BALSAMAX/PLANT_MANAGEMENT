@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="balsamax_carga_view_list" model="ir.ui.view">
+        <field name="name">balsamax.carga.list</field>
+        <field name="model">balsamax.carga</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state in ('entregada', 'cancelada')" decoration-info="state == 'cargando'"
+                  decoration-warning="state == 'secando'" decoration-success="state == 'seca'">
+                <field name="name"/>
+                <field name="camara_id" optional="hide"/>
+                <field name="lote" optional="hide"/>
+                <field name="fecha_entrada"/>
+                <field name="fecha_salida_estimada" optional="show"/>
+                <field name="fecha_salida"/>
+                <field name="dias_en_camara" optional="show"/>
+                <field name="dias_para_terminar" optional="show"/>
+                <field name="bft_10" sum="Total" optional="show"/>
+                <field name="bft_15" sum="Total" optional="show"/>
+                <field name="bft_20" sum="Total" optional="show"/>
+                <field name="bft_25" sum="Total" optional="show"/>
+                <field name="bft_30" sum="Total" optional="show"/>
+                <field name="bft_35" sum="Total" optional="hide"/>
+                <field name="bft_40" sum="Total" optional="hide"/>
+                <field name="bft_real" sum="Total"/>
+                <field name="bft_pagado" sum="Total"/>
+                <field name="bft_fina" sum="Total" optional="show"/>
+                <field name="bft_gruesa" sum="Total" optional="show"/>
+                <field name="etiquetas" sum="Total"/>
+                <field name="humedad_final" optional="hide"/>
+                <field name="entrega_id" optional="hide"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'cargando'" decoration-warning="state == 'secando'"
+                       decoration-success="state == 'seca'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="balsamax_carga_view_form" model="ir.ui.view">
+        <field name="name">balsamax.carga.form</field>
+        <field name="model">balsamax.carga</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_iniciar_secado" type="object" string="Iniciar secado"
+                            class="btn-primary" invisible="state != 'cargando'"/>
+                    <button name="action_descargar" type="object" string="Descargar cámara"
+                            class="btn-primary" invisible="state != 'secando'"/>
+                    <button name="%(action_report_carga)d" type="action" string="Imprimir hoja de carga"/>
+                    <button name="action_volver_cargando" type="object" string="Volver a cargando"
+                            invisible="state not in ('secando', 'cancelada')"/>
+                    <button name="action_cancelar" type="object" string="Cancelar"
+                            invisible="state != 'cargando'"
+                            confirm="¿Cancelar la carga? Los bultos vuelven a patio."/>
+                    <field name="state" widget="statusbar" statusbar_visible="cargando,secando,seca,entregada"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group string="Carga">
+                            <field name="camara_id" readonly="state != 'cargando'"/>
+                            <field name="lote" readonly="state != 'cargando'"/>
+                            <field name="responsable_id"/>
+                            <field name="humedad_final"/>
+                        </group>
+                        <group string="Fechas">
+                            <field name="fecha_entrada" readonly="state != 'cargando'"/>
+                            <field name="dias_estimados" readonly="state not in ('cargando', 'secando')"/>
+                            <field name="fecha_salida_estimada"/>
+                            <field name="fecha_salida" readonly="state in ('cargando', 'entregada')"/>
+                            <field name="dias_en_camara"/>
+                            <field name="dias_para_terminar" invisible="state not in ('cargando', 'secando')"/>
+                            <field name="entrega_id" invisible="not entrega_id"/>
+                        </group>
+                    </group>
+                    <group string="Volumen por espesor (BFT real)">
+                        <group>
+                            <field name="bft_10"/>
+                            <field name="bft_15"/>
+                            <field name="bft_20"/>
+                            <field name="bft_25"/>
+                        </group>
+                        <group>
+                            <field name="bft_30"/>
+                            <field name="bft_35"/>
+                            <field name="bft_40"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Totales">
+                            <field name="etiquetas"/>
+                            <field name="bft_real" class="fw-bold"/>
+                            <field name="bft_pagado" class="fw-bold"/>
+                            <field name="ocupacion"/>
+                        </group>
+                        <group string="Composición">
+                            <field name="bft_fina"/>
+                            <field name="bft_gruesa"/>
+                            <field name="bft_primera"/>
+                            <field name="bft_segunda"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Bultos" name="bultos">
+                            <group invisible="state != 'cargando'">
+                                <field name="codigos_por_agregar"
+                                       placeholder="Escanee o escriba los códigos: 150001 150002 200015 ..."/>
+                            </group>
+                            <div invisible="state != 'cargando'" class="mb-2">
+                                <button name="action_agregar_codigos" type="object" string="Agregar códigos"
+                                        class="btn-secondary" icon="fa-barcode"/>
+                                <button name="action_quitar_bultos" type="object" string="Quitar todos"
+                                        class="btn-link" confirm="¿Quitar todos los bultos de esta carga?"/>
+                            </div>
+                            <field name="bulto_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="partner_id"/>
+                                    <field name="recepcion_id" optional="hide"/>
+                                    <field name="calidad"/>
+                                    <field name="espesor_code"/>
+                                    <field name="largo"/>
+                                    <field name="plantillas"/>
+                                    <field name="bft" sum="Total"/>
+                                    <field name="bft_pagado" sum="Total"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Observaciones" name="notas">
+                            <field name="note"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="balsamax_carga_view_search" model="ir.ui.view">
+        <field name="name">balsamax.carga.search</field>
+        <field name="model">balsamax.carga</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="camara_id"/>
+                <field name="bulto_ids" string="Código de bulto" filter_domain="[('bulto_ids.name', '=', self)]"/>
+                <filter name="activas" string="En cámara" domain="[('state', 'in', ('cargando', 'secando'))]"/>
+                <filter name="secas" string="Secas por entregar" domain="[('state', '=', 'seca')]"/>
+                <filter name="entregadas" string="Entregadas" domain="[('state', '=', 'entregada')]"/>
+                <filter name="no_cancel" string="Sin canceladas" domain="[('state', '!=', 'cancelada')]"/>
+                <separator/>
+                <filter name="fecha_entrada" string="Entrada a cámara" date="fecha_entrada"/>
+                <group>
+                    <filter name="group_camara" string="Cámara" context="{'group_by': 'camara_id'}"/>
+                    <filter name="group_mes" string="Mes de entrada" context="{'group_by': 'fecha_entrada:month'}"/>
+                    <filter name="group_state" string="Estado" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="balsamax_carga_view_pivot" model="ir.ui.view">
+        <field name="name">balsamax.carga.pivot</field>
+        <field name="model">balsamax.carga</field>
+        <field name="arch" type="xml">
+            <pivot string="Secado por cámara" sample="1">
+                <field name="camara_id" type="row"/>
+                <field name="fecha_entrada" interval="month" type="col"/>
+                <field name="bft_real" type="measure"/>
+                <field name="bft_pagado" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="balsamax_carga_action" model="ir.actions.act_window">
+        <field name="name">Cargas de cámara</field>
+        <field name="res_model">balsamax.carga</field>
+        <field name="view_mode">list,form,pivot</field>
+        <field name="context">{'search_default_no_cancel': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Registre la primera carga de cámara</p>
+            <p>Elija la cámara, escanee los códigos de los bultos e inicie el secado.</p>
+        </field>
+    </record>
+
+    <record id="balsamax_carga_analisis_action" model="ir.actions.act_window">
+        <field name="name">Secado por cámara</field>
+        <field name="res_model">balsamax.carga</field>
+        <field name="view_mode">pivot,list</field>
+        <field name="context">{'search_default_no_cancel': 1}</field>
+    </record>
+</odoo>

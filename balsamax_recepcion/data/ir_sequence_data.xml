@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_balsamax_recepcion" model="ir.sequence">
+        <field name="name">Recepción de madera verde</field>
+        <field name="code">balsamax.recepcion</field>
+        <field name="prefix">REC-%(range_year)s-</field>
+        <field name="padding">5</field>
+        <field name="use_date_range" eval="True"/>
+        <field name="company_id" eval="False"/>
+    </record>
+    <!-- Códigos de bulto: 2 dígitos de espesor + 4 de secuencia, se reinicia cada año -->
+    <record id="seq_balsamax_bulto_10" model="ir.sequence">
+        <field name="name">Bulto 1" (código 10xxxx)</field>
+        <field name="code">balsamax.bulto.10</field>
+        <field name="prefix">10</field>
+        <field name="padding">4</field>
+        <field name="use_date_range" eval="True"/>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_balsamax_bulto_15" model="ir.sequence">
+        <field name="name">Bulto 1½" (código 15xxxx)</field>
+        <field name="code">balsamax.bulto.15</field>
+        <field name="prefix">15</field>
+        <field name="padding">4</field>
+        <field name="use_date_range" eval="True"/>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_balsamax_bulto_20" model="ir.sequence">
+        <field name="name">Bulto 2" (código 20xxxx)</field>
+        <field name="code">balsamax.bulto.20</field>
+        <field name="prefix">20</field>
+        <field name="padding">4</field>
+        <field name="use_date_range" eval="True"/>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_balsamax_bulto_25" model="ir.sequence">
+        <field name="name">Bulto 2½" (código 25xxxx)</field>
+        <field name="code">balsamax.bulto.25</field>
+        <field name="prefix">25</field>
+        <field name="padding">4</field>
+        <field name="use_date_range" eval="True"/>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_balsamax_bulto_30" model="ir.sequence">
+        <field name="name">Bulto 3" (código 30xxxx)</field>
+        <field name="code">balsamax.bulto.30</field>
+        <field name="prefix">30</field>
+        <field name="padding">4</field>
+        <field name="use_date_range" eval="True"/>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_balsamax_bulto_35" model="ir.sequence">
+        <field name="name">Bulto 3½" (código 35xxxx)</field>
+        <field name="code">balsamax.bulto.35</field>
+        <field name="prefix">35</field>
+        <field name="padding">4</field>
+        <field name="use_date_range" eval="True"/>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_balsamax_bulto_40" model="ir.sequence">
+        <field name="name">Bulto 4" (código 40xxxx)</field>
+        <field name="code">balsamax.bulto.40</field>
+        <field name="prefix">40</field>
+        <field name="padding">4</field>
+        <field name="use_date_range" eval="True"/>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

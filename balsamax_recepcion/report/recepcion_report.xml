@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_recepcion" model="ir.actions.report">
+        <field name="name">Control de recepción de madera verde</field>
+        <field name="model">balsamax.recepcion</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">balsamax_recepcion.report_recepcion</field>
+        <field name="report_file">balsamax_recepcion.report_recepcion</field>
+        <field name="print_report_name">'Recepcion - %s' % object.name</field>
+        <field name="binding_model_id" ref="model_balsamax_recepcion"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_recepcion_document">
+        <t t-call="web.external_layout">
+            <div class="page">
+                <h3>CONTROL DE RECEPCIÓN DE MADERA VERDE — <span t-field="o.name"/></h3>
+                <table class="table table-sm table-borderless mt-2">
+                    <tr>
+                        <td><strong>Proveedor:</strong> <span t-field="o.partner_id"/></td>
+                        <td><strong>Tipo de carro:</strong> <span t-field="o.tipo_carro"/></td>
+                        <td><strong>Guía N°:</strong> <span t-field="o.guia_spf"/></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Viaje semanal:</strong> <span t-field="o.viaje_semanal"/>
+                            — <strong>Viaje proveedor:</strong> <span t-field="o.viaje_proveedor"/></td>
+                        <td><strong>Placa:</strong> <span t-field="o.placa"/></td>
+                        <td><strong>Procedencia:</strong> <span t-field="o.procedencia"/></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Fecha de llegada:</strong> <span t-field="o.fecha_llegada"/>
+                            <span t-if="o.hora_llegada" t-field="o.hora_llegada" t-options="{'widget': 'float_time'}"/></td>
+                        <td><strong>Fecha de calificación:</strong> <span t-field="o.fecha_calificacion"/></td>
+                        <td><strong>Camión:</strong> <span t-field="o.camion_m3"/> m³
+                            — <strong>Guía:</strong> <span t-field="o.volumen_guia_m3"/> m³</td>
+                    </tr>
+                </table>
+
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Código</th><th>Calidad</th><th>Espesor</th>
+                            <th class="text-end">Largo</th><th class="text-end">Ancho</th><th class="text-end">Plantillas</th>
+                            <th class="text-end">BFT real</th><th class="text-end">BFT pagado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="o.bulto_ids" t-as="b">
+                            <td><span t-field="b.name"/></td>
+                            <td><span t-field="b.calidad"/></td>
+                            <td><span t-field="b.espesor_code"/></td>
+                            <td class="text-end"><span t-field="b.largo"/></td>
+                            <td class="text-end"><span t-field="b.ancho"/></td>
+                            <td class="text-end"><span t-field="b.plantillas"/></td>
+                            <td class="text-end"><span t-field="b.bft"/></td>
+                            <td class="text-end"><span t-field="b.bft_pagado"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="row">
+                    <div class="col-6">
+                        <table class="table table-sm">
+                            <tr><td>Madera de primera</td><td class="text-end"><span t-field="o.bft_primera"/></td></tr>
+                            <tr><td>Madera de segunda (físico)</td><td class="text-end"><span t-field="o.bft_segunda"/></td></tr>
+                            <tr><td>Descuento de segunda</td><td class="text-end"><span t-field="o.descuento_segunda"/></td></tr>
+                            <tr><td>Rechazo (PNC)</td><td class="text-end"><span t-field="o.bft_rechazo"/></td></tr>
+                            <tr><td>Total ingreso</td><td class="text-end"><span t-field="o.bft_ingreso"/></td></tr>
+                            <tr class="fw-bold"><td>BFT aceptado real</td><td class="text-end"><span t-field="o.bft_aceptado"/></td></tr>
+                            <tr class="fw-bold"><td>BFT aceptado pagado</td><td class="text-end"><span t-field="o.bft_pagar"/></td></tr>
+                            <tr><td>% descuento efectivo</td><td class="text-end"><span t-field="o.pct_descuento"/> %</td></tr>
+                            <tr><td>% fino (1" a 2")</td><td class="text-end"><span t-field="o.pct_fino"/> %</td></tr>
+                        </table>
+                    </div>
+                    <div class="col-6">
+                        <table class="table table-sm">
+                            <tr><td>Precio del BFT</td><td class="text-end"><span t-field="o.precio_bft"/></td></tr>
+                            <tr><td>Valor total</td><td class="text-end"><span t-field="o.monto_total"/></td></tr>
+                            <tr><td>Anticipo <span t-field="o.anticipo_fecha"/></td><td class="text-end"><span t-field="o.anticipo_monto"/></td></tr>
+                            <tr class="fw-bold"><td>Valor a cancelar</td><td class="text-end"><span t-field="o.saldo_pagar"/></td></tr>
+                        </table>
+                    </div>
+                </div>
+                <p t-if="o.defectos"><strong>Defectos predominantes:</strong> <span t-field="o.defectos"/></p>
+
+                <div class="row" style="margin-top: 70px;">
+                    <div class="col-6 text-center">______________________________<br/>
+                        Elaborado por: <span t-field="o.calificado_por"/></div>
+                    <div class="col-6 text-center">______________________________<br/>
+                        Aprobado por: <span t-field="o.aprobado_por"/></div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_recepcion">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="balsamax_recepcion.report_recepcion_document"/>
+            </t>
+        </t>
+    </template>
+</odoo>

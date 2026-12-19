@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="balsamax_entrega_view_list" model="ir.ui.view">
+        <field name="name">balsamax.entrega.taller.list</field>
+        <field name="model">balsamax.entrega.taller</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'anulada'" decoration-info="state == 'borrador'">
+                <field name="name"/>
+                <field name="fecha"/>
+                <field name="carga_ids" widget="many2many_tags"/>
+                <field name="recibe"/>
+                <field name="etiquetas" sum="Total"/>
+                <field name="bft_real" sum="Total"/>
+                <field name="bft_pagado" sum="Total"/>
+                <field name="state" widget="badge" decoration-success="state == 'confirmada'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="balsamax_entrega_view_form" model="ir.ui.view">
+        <field name="name">balsamax.entrega.taller.form</field>
+        <field name="model">balsamax.entrega.taller</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirmar" type="object" string="Confirmar entrega"
+                            class="btn-primary" invisible="state != 'borrador'"/>
+                    <button name="%(action_report_entrega)d" type="action" string="Imprimir acta"
+                            invisible="state == 'borrador'"/>
+                    <button name="action_anular" type="object" string="Anular"
+                            invisible="state != 'confirmada'"
+                            confirm="¿Anular el acta? Las cargas vuelven a 'Seca'."/>
+                    <button name="action_borrador" type="object" string="Volver a borrador"
+                            invisible="state != 'anulada'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="borrador,confirmada"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="fecha" readonly="state != 'borrador'"/>
+                            <field name="entrega_por" readonly="state != 'borrador'"/>
+                            <field name="recibe" readonly="state != 'borrador'"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="etiquetas"/>
+                            <field name="bft_real" class="fw-bold"/>
+                            <field name="bft_pagado"/>
+                        </group>
+                    </group>
+                    <field name="carga_ids" readonly="state != 'borrador'" options="{'no_create': True}">
+                        <list>
+                            <field name="name"/>
+                            <field name="fecha_entrada"/>
+                            <field name="fecha_salida"/>
+                            <field name="etiquetas" sum="Total"/>
+                            <field name="bft_fina" sum="Total"/>
+                            <field name="bft_gruesa" sum="Total"/>
+                            <field name="bft_real" sum="Total"/>
+                            <field name="bft_pagado" sum="Total"/>
+                        </list>
+                    </field>
+                    <field name="note" placeholder="Observaciones de la entrega..."/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="balsamax_entrega_view_search" model="ir.ui.view">
+        <field name="name">balsamax.entrega.taller.search</field>
+        <field name="model">balsamax.entrega.taller</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="carga_ids"/>
+                <field name="recibe"/>
+                <filter name="confirmadas" string="Confirmadas" domain="[('state', '=', 'confirmada')]"/>
+                <filter name="fecha" string="Fecha" date="fecha"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="balsamax_entrega_action" model="ir.actions.act_window">
+        <field name="name">Actas de entrega al taller</field>
+        <field name="res_model">balsamax.entrega.taller</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

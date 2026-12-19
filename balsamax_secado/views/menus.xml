@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_balsamax_tablero_camaras" name="Tablero de cámaras"
+              parent="balsamax_base.menu_balsamax_operaciones"
+              action="balsamax_camara_tablero_action" sequence="30"/>
+    <menuitem id="menu_balsamax_carga" name="Cargas de cámara"
+              parent="balsamax_base.menu_balsamax_operaciones"
+              action="balsamax_carga_action" sequence="40"/>
+    <menuitem id="menu_balsamax_entrega" name="Actas de entrega al taller"
+              parent="balsamax_base.menu_balsamax_operaciones"
+              action="balsamax_entrega_action" sequence="50"/>
+    <menuitem id="menu_balsamax_carga_analisis" name="Secado por cámara"
+              parent="balsamax_base.menu_balsamax_reportes"
+              action="balsamax_carga_analisis_action" sequence="20"/>
+</odoo>

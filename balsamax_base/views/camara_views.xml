@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="balsamax_camara_view_list" model="ir.ui.view">
+        <field name="name">balsamax.camara.list</field>
+        <field name="model">balsamax.camara</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="tipo"/>
+                <field name="capacidad_bft" sum="Capacidad total"/>
+                <field name="note" optional="hide"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="balsamax_camara_view_search" model="ir.ui.view">
+        <field name="name">balsamax.camara.search</field>
+        <field name="model">balsamax.camara</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="code"/>
+                <filter name="secado" string="Secado" domain="[('tipo', '=', 'secado')]"/>
+                <filter name="bodega" string="Bodega de bloques" domain="[('tipo', '=', 'bodega')]"/>
+                <separator/>
+                <filter name="inactive" string="Archivadas" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="balsamax_camara_action" model="ir.actions.act_window">
+        <field name="name">Cámaras</field>
+        <field name="res_model">balsamax.camara</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Registre las cámaras de secado y bodegas de la planta</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_balsamax_camara" name="Cámaras"
+              parent="menu_balsamax_config" action="balsamax_camara_action" sequence="10"/>
+</odoo>

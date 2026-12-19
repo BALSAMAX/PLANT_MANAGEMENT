@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_recepcion_user,recepcion user,model_balsamax_recepcion,balsamax_base.group_balsamax_user,1,1,1,0
+access_recepcion_manager,recepcion manager,model_balsamax_recepcion,balsamax_base.group_balsamax_manager,1,1,1,1
+access_bulto_user,bulto user,model_balsamax_bulto,balsamax_base.group_balsamax_user,1,1,1,1
+access_bulto_manager,bulto manager,model_balsamax_bulto,balsamax_base.group_balsamax_manager,1,1,1,1

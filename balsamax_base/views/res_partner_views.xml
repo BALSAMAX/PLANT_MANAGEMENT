@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_balsamax" model="ir.ui.view">
+        <field name="name">res.partner.form.balsamax</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Balsa" name="balsamax">
+                    <group>
+                        <group>
+                            <field name="balsa_proveedor"/>
+                            <field name="balsa_codigo_mag" invisible="not balsa_proveedor"/>
+                            <field name="balsa_zona" invisible="not balsa_proveedor"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="balsamax_proveedor_action" model="ir.actions.act_window">
+        <field name="name">Proveedores de balsa</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('balsa_proveedor', '=', True)]</field>
+        <field name="context">{'default_balsa_proveedor': True}</field>
+    </record>
+
+    <menuitem id="menu_balsamax_proveedor" name="Proveedores de balsa"
+              parent="menu_balsamax_operaciones" action="balsamax_proveedor_action" sequence="90"/>
+</odoo>
