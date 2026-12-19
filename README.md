@@ -31,6 +31,12 @@ Recepción (lote MV) → Secado (cámara) → Taller → Bloques → Contenedor
 | Segunda | plantillas × espesor × largo × 45 / 12 | plantillas × espesor × largo × 43 / 12 × (1 − 25 %) |
 | Rechazo (PNC) | plantillas × espesor × largo × 45 / 12 | 0 |
 
+**Se guardan los dos volúmenes** (real y pagado) en cada bulto y en cada recepción:
+
+- **Rendimiento y desperdicio oficiales** → se calculan sobre el **BFT pagado**.
+- **Rendimiento real de la madera** → se calcula sobre el **BFT real**. Comparar ambos muestra si la forma de descontar la segunda es adecuada.
+- `% descuento efectivo` por recepción = (real − pagado) ÷ real.
+
 45, 43 y 25 % se editan en BALSAMAX ▸ Configuración ▸ Parámetros de calificación. El precio por BFT se negocia por proveedor (ficha del contacto) y se propone en cada recepción.
 
 ## Flujo de la recepción

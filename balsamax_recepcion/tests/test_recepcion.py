@@ -41,7 +41,10 @@ class TestRecepcion(TransactionCase):
         # Rechazo: se mide (75) pero no se paga
         self.assertAlmostEqual(rechazo.bft, 75.0, places=3)
         self.assertEqual(rechazo.bft_pagado, 0.0)
+        self.assertAlmostEqual(segunda.descuento_bft, 85.0, places=3)
+        self.assertAlmostEqual(rec.bft_aceptado, 804.0, places=2)
         self.assertAlmostEqual(rec.bft_pagar, 719.0, places=2)
+        self.assertAlmostEqual(rec.pct_descuento, 85.0 / 804.0 * 100, places=2)
         self.assertAlmostEqual(rec.bft_ingreso, 879.0, places=2)
         self.assertAlmostEqual(rec.precio_bft, 0.54)
         self.assertAlmostEqual(rec.monto_total, round(719.0 * 0.54, 2))

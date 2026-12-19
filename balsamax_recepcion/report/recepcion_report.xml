@@ -41,7 +41,7 @@
                         <tr>
                             <th>Código</th><th>Calidad</th><th>Espesor</th>
                             <th class="text-end">Largo</th><th class="text-end">Plantillas</th>
-                            <th class="text-end">BFT</th><th class="text-end">BFT a pagar</th>
+                            <th class="text-end">BFT real</th><th class="text-end">BFT pagado</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -65,7 +65,9 @@
                             <tr><td>Descuento de segunda</td><td class="text-end"><span t-field="o.descuento_segunda"/></td></tr>
                             <tr><td>Rechazo (PNC)</td><td class="text-end"><span t-field="o.bft_rechazo"/></td></tr>
                             <tr><td>Total ingreso</td><td class="text-end"><span t-field="o.bft_ingreso"/></td></tr>
-                            <tr class="fw-bold"><td>BFT a pagar</td><td class="text-end"><span t-field="o.bft_pagar"/></td></tr>
+                            <tr class="fw-bold"><td>BFT aceptado real</td><td class="text-end"><span t-field="o.bft_aceptado"/></td></tr>
+                            <tr class="fw-bold"><td>BFT aceptado pagado</td><td class="text-end"><span t-field="o.bft_pagar"/></td></tr>
+                            <tr><td>% descuento efectivo</td><td class="text-end"><span t-field="o.pct_descuento"/> %</td></tr>
                             <tr><td>% fino (1" a 2")</td><td class="text-end"><span t-field="o.pct_fino"/> %</td></tr>
                         </table>
                     </div>

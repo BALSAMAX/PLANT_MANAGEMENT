@@ -14,7 +14,8 @@
                 <field name="largo"/>
                 <field name="plantillas"/>
                 <field name="bft" sum="Total"/>
-                <field name="bft_pagado" sum="Total" optional="hide"/>
+                <field name="bft_pagado" sum="Total"/>
+                <field name="descuento_bft" sum="Total" optional="hide"/>
                 <field name="observacion" optional="hide"/>
             </list>
         </field>
@@ -52,6 +53,7 @@
                 <field name="espesor_code" type="row"/>
                 <field name="calidad" type="col"/>
                 <field name="bft" type="measure"/>
+                <field name="bft_pagado" type="measure"/>
             </pivot>
         </field>
     </record>

@@ -19,7 +19,9 @@
                 <field name="bft_primera" sum="Total"/>
                 <field name="bft_segunda" sum="Total" optional="show"/>
                 <field name="bft_rechazo" sum="Total" optional="show"/>
+                <field name="bft_aceptado" sum="Total"/>
                 <field name="bft_pagar" sum="Total"/>
+                <field name="pct_descuento" optional="hide"/>
                 <field name="precio_bft"/>
                 <field name="currency_id" column_invisible="True"/>
                 <field name="monto_total" sum="Total"/>
@@ -112,7 +114,9 @@
                             <field name="bft_segunda_pagado"/>
                             <field name="bft_rechazo"/>
                             <field name="bft_ingreso"/>
+                            <field name="bft_aceptado" class="fw-bold"/>
                             <field name="bft_pagar" class="fw-bold"/>
+                            <field name="pct_descuento"/>
                             <field name="pct_fino"/>
                         </group>
                     </group>
@@ -130,6 +134,7 @@
                                     <field name="plantillas"/>
                                     <field name="bft" sum="Total"/>
                                     <field name="bft_pagado" sum="Total"/>
+                                    <field name="descuento_bft" sum="Total" optional="hide"/>
                                     <field name="observacion" optional="show"/>
                                 </list>
                             </field>
@@ -204,6 +209,7 @@
             <pivot string="Madera verde recibida" sample="1">
                 <field name="partner_id" type="row"/>
                 <field name="fecha_llegada" interval="month" type="col"/>
+                <field name="bft_aceptado" type="measure"/>
                 <field name="bft_pagar" type="measure"/>
                 <field name="monto_total" type="measure"/>
             </pivot>

@@ -102,11 +102,18 @@ class BalsamaxRecepcion(models.Model):
         help="Todo lo que llegó en el camión: primera + segunda + rechazo (volumen físico).",
     )
     bft_aceptado = fields.Float(
-        string="BFT aceptado (inventario)", compute="_compute_totales", store=True, digits=(16, 2),
-        help="Primera + segunda, volumen físico. Es lo que entra a cámaras.",
+        string="BFT aceptado real", compute="_compute_totales", store=True, digits=(16, 2),
+        help="Primera + segunda, volumen real. Base del rendimiento real de la madera.",
     )
     bft_pagar = fields.Float(
-        string="BFT a pagar", compute="_compute_totales", store=True, digits=(16, 2), tracking=True,
+        string="BFT aceptado pagado", compute="_compute_totales", store=True, digits=(16, 2),
+        tracking=True,
+        help="Primera + segunda con descuentos de pago. Base del rendimiento y desperdicio oficiales.",
+    )
+    pct_descuento = fields.Float(
+        string="% descuento efectivo", compute="_compute_totales", store=True, digits=(5, 2),
+        aggregator="avg",
+        help="(BFT real − BFT pagado) ÷ BFT real. Sirve para evaluar si la forma de descontar es justa.",
     )
     pct_fino = fields.Float(
         string="% fino (1\" a 2\")", compute="_compute_totales", store=True, digits=(5, 2),
@@ -164,6 +171,9 @@ class BalsamaxRecepcion(models.Model):
             rec.bft_aceptado = rec.bft_primera + rec.bft_segunda
             rec.bft_ingreso = rec.bft_aceptado + rec.bft_rechazo
             rec.bft_pagar = sum(aceptados.mapped("bft_pagado"))
+            rec.pct_descuento = (
+                (rec.bft_aceptado - rec.bft_pagar) / rec.bft_aceptado * 100.0
+            ) if rec.bft_aceptado else 0.0
             fino = sum(aceptados.filtered(lambda b: b.grosor == "fina").mapped("bft"))
             rec.pct_fino = (fino / rec.bft_aceptado * 100.0) if rec.bft_aceptado else 0.0
 

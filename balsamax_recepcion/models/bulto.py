@@ -52,12 +52,18 @@ class BalsamaxBulto(models.Model):
     plantillas = fields.Float(string="Plantillas", required=True, digits=(8, 2))
 
     bft = fields.Float(
-        string="BFT físico", compute="_compute_bft", store=True, digits=(16, 3),
-        help="Volumen real del bulto (para inventario): plantillas × espesor × largo × ancho / 12.",
+        string="BFT real", compute="_compute_bft", store=True, digits=(16, 3),
+        help="Volumen real del bulto: plantillas × espesor × largo × ancho / 12. "
+             "Sirve para ver el rendimiento real de la madera.",
     )
     bft_pagado = fields.Float(
-        string="BFT a pagar", compute="_compute_bft", store=True, digits=(16, 3),
-        help="Primera: BFT físico. Segunda: con ancho de pago y descuento. Rechazo: no se paga.",
+        string="BFT pagado", compute="_compute_bft", store=True, digits=(16, 3),
+        help="Volumen que se paga. Primera: igual al real. Segunda: ancho de pago y descuento. "
+             "Rechazo: cero. Es la base del rendimiento y desperdicio oficiales.",
+    )
+    descuento_bft = fields.Float(
+        string="Descuento (BFT)", compute="_compute_bft", store=True, digits=(16, 3),
+        help="Diferencia entre el BFT real y el pagado.",
     )
     observacion = fields.Char(string="Observación")
 
@@ -89,6 +95,7 @@ class BalsamaxBulto(models.Model):
                 )
             else:
                 rec.bft_pagado = 0.0
+            rec.descuento_bft = rec.bft - rec.bft_pagado if rec.calidad != "rechazo" else 0.0
 
     @api.constrains("plantillas", "largo")
     def _check_medidas(self):
