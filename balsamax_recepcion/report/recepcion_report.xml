@@ -40,7 +40,7 @@
                     <thead>
                         <tr>
                             <th>Código</th><th>Calidad</th><th>Espesor</th>
-                            <th class="text-end">Largo</th><th class="text-end">Plantillas</th>
+                            <th class="text-end">Largo</th><th class="text-end">Ancho</th><th class="text-end">Plantillas</th>
                             <th class="text-end">BFT real</th><th class="text-end">BFT pagado</th>
                         </tr>
                     </thead>
@@ -50,6 +50,7 @@
                             <td><span t-field="b.calidad"/></td>
                             <td><span t-field="b.espesor_code"/></td>
                             <td class="text-end"><span t-field="b.largo"/></td>
+                            <td class="text-end"><span t-field="b.ancho"/></td>
                             <td class="text-end"><span t-field="b.plantillas"/></td>
                             <td class="text-end"><span t-field="b.bft"/></td>
                             <td class="text-end"><span t-field="b.bft_pagado"/></td>

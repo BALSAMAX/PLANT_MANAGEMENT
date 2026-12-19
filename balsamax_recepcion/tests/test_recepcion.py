@@ -88,6 +88,14 @@ class TestRecepcion(TransactionCase):
         self.assertEqual(rec.factura_id.move_type, "in_invoice")
         self.assertAlmostEqual(rec.factura_id.invoice_line_ids.quantity, rec.bft_pagar, places=2)
 
+    def test_ancho_por_etiqueta(self):
+        rec = self._recepcion(guia="SPF-ANCHO", bultos=[
+            {"calidad": "primera", "espesor_code": "20", "largo": 4, "plantillas": 10, "ancho": 44},
+        ])
+        # 10 × 2 × 4 × 44 / 12 = 293.333
+        self.assertAlmostEqual(rec.bulto_ids.bft, 293.333, places=3)
+        self.assertAlmostEqual(rec.bft_aceptado, 293.33, places=2)
+
     def test_no_cambiar_bulto_con_codigo(self):
         rec = self._recepcion()
         rec.action_cerrar_calificacion()

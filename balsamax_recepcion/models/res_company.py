@@ -5,9 +5,8 @@ class ResCompany(models.Model):
     _inherit = "res.company"
 
     balsa_ancho_bulto = fields.Float(
-        string="Ancho del bulto (pulg.)", default=45.0,
-        help="Volumen físico del bulto = plantillas × espesor × largo × ancho / 12. "
-             "Se usa para inventario y para pagar la madera de primera.",
+        string="Ancho del bulto por defecto (pulg.)", default=45.0,
+        help="Ancho que se propone en cada etiqueta nueva. Se puede cambiar bulto por bulto.",
     )
     balsa_ancho_pago_segunda = fields.Float(
         string="Ancho para pago de segunda (pulg.)", default=43.0,

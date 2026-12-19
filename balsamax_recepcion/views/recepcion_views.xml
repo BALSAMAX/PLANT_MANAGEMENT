@@ -121,7 +121,7 @@
                         </group>
                     </group>
                     <notebook>
-                        <page string="Bultos" name="bultos">
+                        <page string="Etiquetas (bultos)" name="bultos">
                             <field name="bulto_ids" readonly="state != 'calificacion'"
                                    context="{'default_calidad': 'primera'}">
                                 <list editable="bottom" decoration-danger="calidad == 'rechazo'"
@@ -131,6 +131,7 @@
                                     <field name="calidad"/>
                                     <field name="espesor_code"/>
                                     <field name="largo"/>
+                                    <field name="ancho" optional="show"/>
                                     <field name="plantillas"/>
                                     <field name="bft" sum="Total"/>
                                     <field name="bft_pagado" sum="Total"/>
@@ -139,6 +140,8 @@
                                 </list>
                             </field>
                             <div class="text-muted small">
+                                Un renglón por etiqueta, tal como se armó el bulto (separado por espesor y calidad).
+                                El volumen del viaje es la suma de sus etiquetas.
                                 El código de 6 dígitos (ej. 150001 = 1½", bulto 1) se asigna al cerrar la calificación.
                                 Los bultos de rechazo se registran pero no reciben código ni se pagan.
                             </div>

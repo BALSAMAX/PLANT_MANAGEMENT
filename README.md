@@ -23,13 +23,19 @@ Recepción (lote MV) → Secado (cámara) → Taller → Bloques → Contenedor
 - **Bulto / etiqueta** (`150001`): 2 dígitos de espesor (10 = 1", 15 = 1½", 20 = 2", 25 = 2½", 30 = 3", 35 = 3½", 40 = 4") + 4 de secuencia por espesor. Se reinicia cada año. Es la llave que sigue la madera en cámara y taller.
 - **Lote** = carga de cámara (ej. cámara 13, lote 4 → `13-4`). Lo maneja el módulo de secado.
 
+## De dónde sale el volumen
+
+El volumen **no** se toma de la guía. En planta se descarga el camión, se clasifica, se arman los bultos **separados por espesor y calidad** y a cada bulto se le pone una **etiqueta** con plantillas, espesor, ancho y largo. El volumen del viaje es la **suma de sus etiquetas**. La guía SPF (m³) se registra solo para comparar.
+
 ## Cálculo de volumen
 
-| Calidad | BFT físico (inventario) | BFT a pagar |
+| Calidad | BFT real | BFT pagado |
 |---|---|---|
-| Primera | plantillas × espesor × largo × 45 / 12 | igual al físico |
-| Segunda | plantillas × espesor × largo × 45 / 12 | plantillas × espesor × largo × 43 / 12 × (1 − 25 %) |
-| Rechazo (PNC) | plantillas × espesor × largo × 45 / 12 | 0 |
+| Primera | plantillas × espesor × largo × ancho / 12 | igual al real |
+| Segunda | plantillas × espesor × largo × ancho / 12 | plantillas × espesor × largo × 43 / 12 × (1 − 25 %) |
+| Rechazo (PNC) | plantillas × espesor × largo × ancho / 12 | 0 |
+
+El **ancho** se anota en cada etiqueta (por defecto 45").
 
 **Se guardan los dos volúmenes** (real y pagado) en cada bulto y en cada recepción:
 

@@ -49,11 +49,16 @@ class BalsamaxBulto(models.Model):
         string="Fina / gruesa", compute="_compute_espesor", store=True,
     )
     largo = fields.Float(string="Largo (pies)", required=True, default=4.0, digits=(4, 2))
+    ancho = fields.Float(
+        string="Ancho (pulg.)", required=True, digits=(5, 2),
+        default=lambda self: self.env.company.balsa_ancho_bulto or 45.0,
+        help="Ancho del bulto anotado en la etiqueta.",
+    )
     plantillas = fields.Float(string="Plantillas", required=True, digits=(8, 2))
 
     bft = fields.Float(
         string="BFT real", compute="_compute_bft", store=True, digits=(16, 3),
-        help="Volumen real del bulto: plantillas × espesor × largo × ancho / 12. "
+        help="Volumen real del bulto según su etiqueta: plantillas × espesor × largo × ancho / 12. "
              "Sirve para ver el rendimiento real de la madera.",
     )
     bft_pagado = fields.Float(
@@ -77,15 +82,15 @@ class BalsamaxBulto(models.Model):
             )
 
     @api.depends(
-        "plantillas", "espesor", "largo", "calidad",
-        "company_id.balsa_ancho_bulto", "company_id.balsa_ancho_pago_segunda",
+        "plantillas", "espesor", "largo", "ancho", "calidad",
+        "company_id.balsa_ancho_pago_segunda",
         "company_id.balsa_descuento_segunda",
     )
     def _compute_bft(self):
         for rec in self:
             company = rec.company_id or self.env.company
             base = rec.plantillas * rec.espesor * rec.largo
-            rec.bft = base * company.balsa_ancho_bulto / 12.0
+            rec.bft = base * rec.ancho / 12.0
             if rec.calidad == "primera":
                 rec.bft_pagado = rec.bft
             elif rec.calidad == "segunda":
@@ -97,12 +102,12 @@ class BalsamaxBulto(models.Model):
                 rec.bft_pagado = 0.0
             rec.descuento_bft = rec.bft - rec.bft_pagado if rec.calidad != "rechazo" else 0.0
 
-    @api.constrains("plantillas", "largo")
+    @api.constrains("plantillas", "largo", "ancho")
     def _check_medidas(self):
         for rec in self:
-            if rec.plantillas <= 0 or rec.largo <= 0:
+            if rec.plantillas <= 0 or rec.largo <= 0 or rec.ancho <= 0:
                 raise ValidationError(
-                    self.env._("Plantillas y largo deben ser mayores que cero (bulto %s).", rec.name)
+                    self.env._("Plantillas, largo y ancho deben ser mayores que cero (bulto %s).", rec.name)
                 )
 
     @api.constrains("name", "anio", "company_id")

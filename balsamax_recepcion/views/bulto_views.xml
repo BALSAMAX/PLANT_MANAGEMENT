@@ -12,6 +12,7 @@
                 <field name="calidad"/>
                 <field name="espesor_code"/>
                 <field name="largo"/>
+                <field name="ancho" optional="hide"/>
                 <field name="plantillas"/>
                 <field name="bft" sum="Total"/>
                 <field name="bft_pagado" sum="Total"/>
