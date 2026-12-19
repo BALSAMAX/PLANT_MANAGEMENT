@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="rule_carga_company" model="ir.rule">
+        <field name="name">Cargas de cámara: multiempresa</field>
+        <field name="model_id" ref="model_balsamax_carga"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_entrega_company" model="ir.rule">
+        <field name="name">Actas de entrega: multiempresa</field>
+        <field name="model_id" ref="model_balsamax_entrega_taller"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

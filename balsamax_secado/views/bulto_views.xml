@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="balsamax_bulto_view_list_secado" model="ir.ui.view">
+        <field name="name">balsamax.bulto.list.secado</field>
+        <field name="model">balsamax.bulto</field>
+        <field name="inherit_id" ref="balsamax_recepcion.balsamax_bulto_view_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='bft']" position="before">
+                <field name="carga_id" optional="show"/>
+                <field name="fecha_entrada_camara" optional="hide"/>
+                <field name="ubicacion" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="balsamax_bulto_view_search_secado" model="ir.ui.view">
+        <field name="name">balsamax.bulto.search.secado</field>
+        <field name="model">balsamax.bulto</field>
+        <field name="inherit_id" ref="balsamax_recepcion.balsamax_bulto_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="carga_id"/>
+            </xpath>
+            <xpath expr="//filter[@name='rechazo']" position="after">
+                <separator/>
+                <filter name="patio" string="En patio (sin cámara)" domain="[('ubicacion', '=', 'patio')]"/>
+                <filter name="en_camara" string="En cámara" domain="[('ubicacion', '=', 'camara')]"/>
+                <filter name="seco" string="Seco por entregar" domain="[('ubicacion', '=', 'seco')]"/>
+                <filter name="taller" string="En taller" domain="[('ubicacion', '=', 'taller')]"/>
+            </xpath>
+            <xpath expr="//filter[@name='group_espesor']" position="before">
+                <filter name="group_ubicacion" string="Ubicación" context="{'group_by': 'ubicacion'}"/>
+                <filter name="group_carga" string="Carga" context="{'group_by': 'carga_id'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -10,7 +10,7 @@ Odoo.sh instala los módulos que están en la raíz de este repositorio.
 |---|---|---|
 | `balsamax_base` | v1 | Menú BALSAMAX, cámaras de secado, categorías de madera, marca de proveedores de balsa, grupos de usuario |
 | `balsamax_recepcion` | v2 | Recepción por viaje con bultos etiquetados (código de 6 dígitos), calificación primera/segunda/rechazo, anticipo por viaje, factura de proveedor en Contabilidad, control PDF |
-| `balsamax_secado` | pendiente | Cargas de cámara, merma, humedad, días de secado |
+| `balsamax_secado` | v1 | Tablero de cámaras, cargas cámara-lote con bultos por código, volumen por espesor (real y pagado), fina/gruesa, días en cámara, actas de entrega al taller |
 | `balsamax_taller` | pendiente | Producción por categoría y rendimiento por lote |
 | `balsamax_exportacion` | pendiente | Bloques, tally, packing list y proforma por contenedor |
 | `balsamax_destajo` | pendiente | Pago por volumen (péndulos, cepillos, sierras) |
@@ -58,3 +58,15 @@ Calificación → Pendiente factura → Pendiente pago → Pagado
 ## Unidad de medida
 
 Los volúmenes se guardan en **BFT (pie tablar)** como campos numéricos con dos decimales.
+
+## Secado (`balsamax_secado`)
+
+Cargando → Secando → Seca (descargada) → Entregada al taller
+
+1. **Nueva carga**: se elige la cámara; el lote se propone solo (siguiente número de esa cámara). Nombre: `13-4`.
+2. **Agregar bultos**: se escanean o escriben los códigos de 6 dígitos. El sistema rechaza códigos que no existen, de recepciones sin cerrar o que ya están en otra carga.
+3. **Iniciar secado** → la salida estimada es entrada + días previstos (12 por defecto).
+4. **Descargar cámara**: registra la fecha de salida.
+5. **Acta de entrega al taller**: agrupa una o varias cargas secas; al confirmarla, las cargas y sus bultos pasan a "En taller".
+
+Cada bulto muestra su ubicación: patio, en cámara, seco por entregar o en taller. Una cámara no puede tener dos cargas sin descargar.

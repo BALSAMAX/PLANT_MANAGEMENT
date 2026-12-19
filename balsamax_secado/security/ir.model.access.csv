@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_carga_user,carga user,model_balsamax_carga,balsamax_base.group_balsamax_user,1,1,1,0
+access_carga_manager,carga manager,model_balsamax_carga,balsamax_base.group_balsamax_manager,1,1,1,1
+access_entrega_user,entrega user,model_balsamax_entrega_taller,balsamax_base.group_balsamax_user,1,1,1,0
+access_entrega_manager,entrega manager,model_balsamax_entrega_taller,balsamax_base.group_balsamax_manager,1,1,1,1

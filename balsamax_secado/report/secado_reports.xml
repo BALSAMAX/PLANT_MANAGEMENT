@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_carga" model="ir.actions.report">
+        <field name="name">Hoja de carga de cámara</field>
+        <field name="model">balsamax.carga</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">balsamax_secado.report_carga</field>
+        <field name="report_file">balsamax_secado.report_carga</field>
+        <field name="print_report_name">'Carga %s' % object.name</field>
+        <field name="binding_model_id" ref="model_balsamax_carga"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_entrega" model="ir.actions.report">
+        <field name="name">Acta de entrega al taller</field>
+        <field name="model">balsamax.entrega.taller</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">balsamax_secado.report_entrega</field>
+        <field name="report_file">balsamax_secado.report_entrega</field>
+        <field name="print_report_name">'Acta %s' % object.name</field>
+        <field name="binding_model_id" ref="model_balsamax_entrega_taller"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_carga">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h3>HOJA DE CARGA — CÁMARA <span t-field="o.camara_id.code"/>, LOTE <span t-field="o.lote"/></h3>
+                        <p>
+                            <strong>Entrada:</strong> <span t-field="o.fecha_entrada"/> —
+                            <strong>Salida estimada:</strong> <span t-field="o.fecha_salida_estimada"/> —
+                            <strong>Salida:</strong> <span t-field="o.fecha_salida"/> —
+                            <strong>Estado:</strong> <span t-field="o.state"/>
+                        </p>
+                        <table class="table table-sm text-end">
+                            <thead><tr>
+                                <th>1"</th><th>1½"</th><th>2"</th><th>2½"</th><th>3"</th><th>3½"</th><th>4"</th>
+                                <th>Fina</th><th>Gruesa</th><th>BFT real</th><th>BFT pagado</th><th>Etiquetas</th>
+                            </tr></thead>
+                            <tbody><tr>
+                                <td><span t-field="o.bft_10"/></td><td><span t-field="o.bft_15"/></td>
+                                <td><span t-field="o.bft_20"/></td><td><span t-field="o.bft_25"/></td>
+                                <td><span t-field="o.bft_30"/></td><td><span t-field="o.bft_35"/></td>
+                                <td><span t-field="o.bft_40"/></td>
+                                <td><span t-field="o.bft_fina"/></td><td><span t-field="o.bft_gruesa"/></td>
+                                <td class="fw-bold"><span t-field="o.bft_real"/></td>
+                                <td><span t-field="o.bft_pagado"/></td><td><span t-field="o.etiquetas"/></td>
+                            </tr></tbody>
+                        </table>
+                        <table class="table table-sm">
+                            <thead><tr>
+                                <th>Código</th><th>Proveedor</th><th>Calidad</th><th>Espesor</th>
+                                <th class="text-end">Largo</th><th class="text-end">Plantillas</th>
+                                <th class="text-end">BFT real</th><th class="text-end">BFT pagado</th>
+                            </tr></thead>
+                            <tbody>
+                                <tr t-foreach="o.bulto_ids.sorted(lambda b: (b.espesor_code, b.name))" t-as="b">
+                                    <td><span t-field="b.name"/></td><td><span t-field="b.partner_id"/></td>
+                                    <td><span t-field="b.calidad"/></td><td><span t-field="b.espesor_code"/></td>
+                                    <td class="text-end"><span t-field="b.largo"/></td>
+                                    <td class="text-end"><span t-field="b.plantillas"/></td>
+                                    <td class="text-end"><span t-field="b.bft"/></td>
+                                    <td class="text-end"><span t-field="b.bft_pagado"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p t-if="o.note"><strong>Observaciones:</strong> <span t-field="o.note"/></p>
+                        <div class="row" style="margin-top: 60px;">
+                            <div class="col-6 text-center">______________________________<br/>
+                                Responsable de secado: <span t-field="o.responsable_id"/></div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_entrega">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h3>ACTA DE ENTREGA DE MADERA SECA AL TALLER — <span t-field="o.name"/></h3>
+                        <p><strong>Fecha:</strong> <span t-field="o.fecha"/></p>
+                        <table class="table table-sm">
+                            <thead><tr>
+                                <th>Carga</th><th>Entrada</th><th>Salida</th>
+                                <th class="text-end">Etiquetas</th><th class="text-end">Fina</th>
+                                <th class="text-end">Gruesa</th><th class="text-end">BFT real</th>
+                                <th class="text-end">BFT pagado</th>
+                            </tr></thead>
+                            <tbody>
+                                <tr t-foreach="o.carga_ids" t-as="c">
+                                    <td><span t-field="c.name"/></td><td><span t-field="c.fecha_entrada"/></td>
+                                    <td><span t-field="c.fecha_salida"/></td>
+                                    <td class="text-end"><span t-field="c.etiquetas"/></td>
+                                    <td class="text-end"><span t-field="c.bft_fina"/></td>
+                                    <td class="text-end"><span t-field="c.bft_gruesa"/></td>
+                                    <td class="text-end"><span t-field="c.bft_real"/></td>
+                                    <td class="text-end"><span t-field="c.bft_pagado"/></td>
+                                </tr>
+                                <tr class="fw-bold">
+                                    <td colspan="3">TOTAL</td>
+                                    <td class="text-end"><span t-field="o.etiquetas"/></td><td/><td/>
+                                    <td class="text-end"><span t-field="o.bft_real"/></td>
+                                    <td class="text-end"><span t-field="o.bft_pagado"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p t-if="o.note"><strong>Observaciones:</strong> <span t-field="o.note"/></p>
+                        <div class="row" style="margin-top: 70px;">
+                            <div class="col-6 text-center">______________________________<br/>
+                                Entrega: <span t-field="o.entrega_por"/></div>
+                            <div class="col-6 text-center">______________________________<br/>
+                                Recibe: <span t-field="o.recibe"/></div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
