@@ -12,12 +12,10 @@
                     <field name="balsa_recepcion_count" widget="statinfo" string="Recepciones"/>
                 </button>
             </xpath>
-            <xpath expr="//page[@name='balsamax']//group" position="inside">
-                <group invisible="not balsa_proveedor" groups="balsamax_base.group_balsamax_user">
-                    <field name="balsa_currency_id" invisible="1"/>
-                    <field name="balsa_bft_recibido"/>
-                    <field name="balsa_saldo_anticipos"/>
-                </group>
+            <xpath expr="//field[@name='balsa_zona']" position="after">
+                <field name="balsa_precio_bft" invisible="not balsa_proveedor"/>
+                <field name="balsa_bft_recibido" invisible="not balsa_proveedor"
+                       groups="balsamax_base.group_balsamax_user"/>
             </xpath>
         </field>
     </record>

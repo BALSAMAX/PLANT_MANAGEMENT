@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="balsamax_company_param_view_list" model="ir.ui.view">
+        <field name="name">res.company.balsamax.param.list</field>
+        <field name="model">res.company</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list editable="top" create="false" delete="false">
+                <field name="name" readonly="1"/>
+                <field name="balsa_ancho_bulto"/>
+                <field name="balsa_ancho_pago_segunda"/>
+                <field name="balsa_descuento_segunda"/>
+                <field name="balsa_producto_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="balsamax_company_param_action" model="ir.actions.act_window">
+        <field name="name">Parámetros de calificación</field>
+        <field name="res_model">res.company</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="balsamax_company_param_view_list"/>
+        <field name="help" type="html">
+            <p>Ancho del bulto (45"), ancho de pago de segunda (43"), descuento de segunda (25 %)
+               y producto usado en las facturas de madera verde.</p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="balsamax_bulto_view_list" model="ir.ui.view">
+        <field name="name">balsamax.bulto.list</field>
+        <field name="model">balsamax.bulto</field>
+        <field name="arch" type="xml">
+            <list create="false" decoration-danger="calidad == 'rechazo'" decoration-warning="calidad == 'segunda'">
+                <field name="name"/>
+                <field name="recepcion_id"/>
+                <field name="fecha_llegada"/>
+                <field name="partner_id"/>
+                <field name="calidad"/>
+                <field name="espesor_code"/>
+                <field name="largo"/>
+                <field name="plantillas"/>
+                <field name="bft" sum="Total"/>
+                <field name="bft_pagado" sum="Total" optional="hide"/>
+                <field name="observacion" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="balsamax_bulto_view_search" model="ir.ui.view">
+        <field name="name">balsamax.bulto.search</field>
+        <field name="model">balsamax.bulto</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="recepcion_id"/>
+                <field name="partner_id"/>
+                <filter name="aceptados" string="Primera y segunda" domain="[('calidad', '!=', 'rechazo')]"/>
+                <filter name="primera" string="Primera" domain="[('calidad', '=', 'primera')]"/>
+                <filter name="segunda" string="Segunda" domain="[('calidad', '=', 'segunda')]"/>
+                <filter name="rechazo" string="Rechazo" domain="[('calidad', '=', 'rechazo')]"/>
+                <separator/>
+                <filter name="fecha" string="Fecha de llegada" date="fecha_llegada"/>
+                <group>
+                    <filter name="group_espesor" string="Espesor" context="{'group_by': 'espesor_code'}"/>
+                    <filter name="group_grosor" string="Fina / gruesa" context="{'group_by': 'grosor'}"/>
+                    <filter name="group_calidad" string="Calidad" context="{'group_by': 'calidad'}"/>
+                    <filter name="group_partner" string="Proveedor" context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="balsamax_bulto_view_pivot" model="ir.ui.view">
+        <field name="name">balsamax.bulto.pivot</field>
+        <field name="model">balsamax.bulto</field>
+        <field name="arch" type="xml">
+            <pivot string="Bultos por espesor" sample="1">
+                <field name="espesor_code" type="row"/>
+                <field name="calidad" type="col"/>
+                <field name="bft" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="balsamax_bulto_action" model="ir.actions.act_window">
+        <field name="name">Bultos / etiquetas</field>
+        <field name="res_model">balsamax.bulto</field>
+        <field name="view_mode">list,pivot</field>
+        <field name="context">{'search_default_aceptados': 1}</field>
+    </record>
+</odoo>

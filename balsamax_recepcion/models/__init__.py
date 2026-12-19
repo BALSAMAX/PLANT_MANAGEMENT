@@ -1,3 +1,4 @@
-from . import recepcion
-from . import anticipo
+from . import res_company
 from . import res_partner
+from . import bulto
+from . import recepcion

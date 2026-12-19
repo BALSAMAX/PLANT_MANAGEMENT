@@ -4,24 +4,30 @@
         <field name="name">balsamax.recepcion.list</field>
         <field name="model">balsamax.recepcion</field>
         <field name="arch" type="xml">
-            <list decoration-muted="state == 'cancelado'" decoration-info="state == 'borrador'"
-                  decoration-success="state == 'pagado'">
+            <list decoration-muted="state == 'cancelado'" decoration-success="state == 'pagado'">
                 <field name="name"/>
-                <field name="fecha"/>
+                <field name="viaje_semanal" optional="show" string="Viaje sem."/>
+                <field name="fecha_llegada"/>
+                <field name="fecha_calificacion" optional="hide"/>
                 <field name="partner_id"/>
+                <field name="viaje_proveedor" optional="show" string="Viaje prov."/>
                 <field name="guia_spf"/>
                 <field name="placa" optional="hide"/>
-                <field name="bft_primera" sum="Total" optional="show"/>
+                <field name="tipo_carro" optional="hide"/>
+                <field name="procedencia" optional="hide"/>
+                <field name="bulto_count" optional="show" sum="Total"/>
+                <field name="bft_primera" sum="Total"/>
                 <field name="bft_segunda" sum="Total" optional="show"/>
-                <field name="bft_total" sum="Total"/>
-                <field name="precio_promedio" optional="show"/>
+                <field name="bft_rechazo" sum="Total" optional="show"/>
+                <field name="bft_pagar" sum="Total"/>
+                <field name="precio_bft"/>
                 <field name="currency_id" column_invisible="True"/>
                 <field name="monto_total" sum="Total"/>
-                <field name="monto_anticipo" sum="Total" optional="hide"/>
+                <field name="anticipo_monto" sum="Total" optional="show"/>
                 <field name="saldo_pagar" sum="Total"/>
                 <field name="state" widget="badge"
-                       decoration-info="state == 'borrador'"
-                       decoration-warning="state == 'confirmado'"
+                       decoration-info="state == 'calificacion'"
+                       decoration-warning="state in ('pendiente_factura', 'pendiente_pago')"
                        decoration-success="state == 'pagado'"/>
             </list>
         </field>
@@ -33,73 +39,129 @@
         <field name="arch" type="xml">
             <form>
                 <header>
-                    <button name="action_confirmar" type="object" string="Confirmar"
-                            class="btn-primary" invisible="state != 'borrador'"/>
+                    <button name="action_cerrar_calificacion" type="object" string="Cerrar calificación"
+                            class="btn-primary" invisible="state != 'calificacion'"
+                            help="Asigna los códigos de 6 dígitos a los bultos y pasa a 'Pendiente factura'."/>
+                    <button name="action_crear_factura" type="object" string="Crear factura de proveedor"
+                            class="btn-primary" invisible="state != 'pendiente_factura' or factura_id"/>
+                    <button name="action_factura_registrada" type="object" string="Factura ya registrada"
+                            invisible="state != 'pendiente_factura' or not factura_id"/>
                     <button name="action_marcar_pagado" type="object" string="Marcar como pagado"
-                            class="btn-primary" invisible="state != 'confirmado'"
+                            class="btn-primary" invisible="state != 'pendiente_pago'"
                             groups="balsamax_base.group_balsamax_manager"/>
-                    <button name="%(action_report_recepcion)d" type="action" string="Imprimir comprobante"
-                            invisible="state == 'borrador'"/>
-                    <button name="action_volver_borrador" type="object" string="Volver a borrador"
-                            invisible="state not in ('confirmado', 'cancelado')"/>
+                    <button name="%(action_report_recepcion)d" type="action" string="Imprimir control"
+                            invisible="state == 'calificacion'"/>
+                    <button name="action_volver_calificacion" type="object" string="Volver a calificación"
+                            invisible="state not in ('pendiente_factura', 'cancelado') or factura_id"/>
                     <button name="action_cancelar" type="object" string="Cancelar"
                             invisible="state in ('pagado', 'cancelado')"
-                            confirm="¿Cancelar esta recepción? Se quitarán los anticipos aplicados."/>
-                    <field name="state" widget="statusbar" statusbar_visible="borrador,confirmado,pagado"/>
+                            confirm="¿Cancelar esta recepción?"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="calificacion,pendiente_factura,pendiente_pago,pagado"/>
                 </header>
                 <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_ver_factura" type="object" class="oe_stat_button"
+                                icon="fa-file-text-o" invisible="not factura_id">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Factura</span>
+                                <field name="factura_estado_pago" readonly="1"/>
+                            </div>
+                        </button>
+                    </div>
                     <div class="oe_title">
                         <h1><field name="name"/></h1>
                     </div>
                     <group>
-                        <group string="Ingreso">
-                            <field name="fecha" readonly="state != 'borrador'"/>
-                            <field name="partner_id" readonly="state != 'borrador'"
+                        <group string="Proveedor">
+                            <field name="partner_id" readonly="state != 'calificacion'"
                                    context="{'default_balsa_proveedor': True}"/>
-                            <field name="guia_spf" readonly="state != 'borrador'"/>
-                            <field name="placa" readonly="state != 'borrador'"/>
-                            <field name="chofer" readonly="state != 'borrador'"/>
-                            <field name="recibido_por" readonly="state != 'borrador'"/>
+                            <field name="precio_bft" readonly="state not in ('calificacion', 'pendiente_factura')"/>
+                            <field name="viaje_proveedor" readonly="state != 'calificacion'"/>
+                            <field name="guia_spf" readonly="state != 'calificacion'"/>
+                            <field name="volumen_guia_m3" readonly="state != 'calificacion'"/>
+                            <field name="procedencia" readonly="state != 'calificacion'"/>
                         </group>
-                        <group string="Volumen y precio">
-                            <field name="bft_primera" readonly="state != 'borrador'"/>
-                            <field name="precio_primera" readonly="state != 'borrador'"/>
-                            <field name="bft_segunda" readonly="state != 'borrador'"/>
-                            <field name="precio_segunda" readonly="state != 'borrador'"/>
-                            <field name="bft_total" class="fw-bold"/>
-                            <field name="precio_promedio"/>
+                        <group string="Llegada">
+                            <field name="fecha_llegada" readonly="state != 'calificacion'"/>
+                            <field name="hora_llegada" widget="float_time" readonly="state != 'calificacion'"/>
+                            <field name="fecha_calificacion" readonly="state != 'calificacion'"/>
+                            <field name="viaje_semanal" readonly="state != 'calificacion'"/>
+                            <field name="calificado_por" readonly="state != 'calificacion'"/>
+                            <field name="aprobado_por" invisible="not aprobado_por"/>
                         </group>
                     </group>
                     <group>
-                        <group string="Valores">
-                            <field name="currency_id" invisible="1"/>
-                            <field name="monto_primera"/>
-                            <field name="monto_segunda"/>
-                            <field name="monto_total" class="fw-bold"/>
-                            <field name="monto_anticipo"/>
-                            <field name="saldo_pagar" class="fw-bold"/>
+                        <group string="Vehículo">
+                            <field name="placa" readonly="state != 'calificacion'"/>
+                            <field name="chofer" readonly="state != 'calificacion'"/>
+                            <field name="tipo_carro" readonly="state != 'calificacion'"/>
+                            <label for="camion_alto" string="Medidas (alto × largo × ancho)"/>
+                            <div class="o_row">
+                                <field name="camion_alto" readonly="state != 'calificacion'"/> ×
+                                <field name="camion_largo" readonly="state != 'calificacion'"/> ×
+                                <field name="camion_ancho" readonly="state != 'calificacion'"/> m
+                            </div>
+                            <field name="camion_m3"/>
                         </group>
-                        <group string="Pago">
-                            <field name="fecha_pago" readonly="state == 'pagado'"/>
-                            <field name="referencia_pago" readonly="state == 'pagado'"/>
-                            <field name="company_id" groups="base.group_multi_company"/>
+                        <group string="Resumen de calificación">
+                            <field name="bulto_count"/>
+                            <field name="bft_primera"/>
+                            <field name="bft_segunda"/>
+                            <field name="descuento_segunda"/>
+                            <field name="bft_segunda_pagado"/>
+                            <field name="bft_rechazo"/>
+                            <field name="bft_ingreso"/>
+                            <field name="bft_pagar" class="fw-bold"/>
+                            <field name="pct_fino"/>
                         </group>
                     </group>
                     <notebook>
-                        <page string="Anticipos aplicados" name="anticipos">
-                            <field name="aplicacion_ids" readonly="state in ('pagado', 'cancelado')">
-                                <list editable="bottom">
-                                    <field name="anticipo_id"
-                                           domain="[('partner_id', '=', parent.partner_id), ('state', '=', 'confirmado'), ('saldo', '>', 0)]"
-                                           options="{'no_create': True}"/>
-                                    <field name="saldo_anticipo"/>
-                                    <field name="currency_id" column_invisible="True"/>
-                                    <field name="monto" sum="Total"/>
+                        <page string="Bultos" name="bultos">
+                            <field name="bulto_ids" readonly="state != 'calificacion'"
+                                   context="{'default_calidad': 'primera'}">
+                                <list editable="bottom" decoration-danger="calidad == 'rechazo'"
+                                      decoration-warning="calidad == 'segunda'">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name" readonly="1"/>
+                                    <field name="calidad"/>
+                                    <field name="espesor_code"/>
+                                    <field name="largo"/>
+                                    <field name="plantillas"/>
+                                    <field name="bft" sum="Total"/>
+                                    <field name="bft_pagado" sum="Total"/>
+                                    <field name="observacion" optional="show"/>
                                 </list>
                             </field>
+                            <div class="text-muted small">
+                                El código de 6 dígitos (ej. 150001 = 1½", bulto 1) se asigna al cerrar la calificación.
+                                Los bultos de rechazo se registran pero no reciben código ni se pagan.
+                            </div>
                         </page>
-                        <page string="Observaciones" name="notas">
-                            <field name="note" placeholder="Estado de la madera, humedad aparente, novedades del viaje..."/>
+                        <page string="Defectos y observaciones" name="notas">
+                            <group>
+                                <field name="defectos" placeholder="Mengua, rajaduras, mancha, corazón profundo, nudos, corcho..."/>
+                                <field name="note"/>
+                            </group>
+                        </page>
+                        <page string="Pago" name="pago">
+                            <group>
+                                <group string="Anticipo">
+                                    <field name="currency_id" invisible="1"/>
+                                    <field name="anticipo_monto" readonly="state in ('pagado', 'cancelado')"/>
+                                    <field name="anticipo_fecha" readonly="state in ('pagado', 'cancelado')"/>
+                                    <field name="anticipo_comprobante" readonly="state in ('pagado', 'cancelado')"/>
+                                </group>
+                                <group string="Liquidación">
+                                    <field name="monto_total"/>
+                                    <field name="saldo_pagar" class="fw-bold"/>
+                                    <field name="factura_id" readonly="state not in ('pendiente_factura',)"
+                                           options="{'no_create': True}"/>
+                                    <field name="fecha_pago" readonly="state == 'pagado'"/>
+                                    <field name="pago_comprobante" readonly="state == 'pagado'"/>
+                                    <field name="company_id" groups="base.group_multi_company"/>
+                                </group>
+                            </group>
                         </page>
                     </notebook>
                 </sheet>
@@ -117,17 +179,19 @@
                 <field name="partner_id"/>
                 <field name="guia_spf"/>
                 <field name="placa"/>
-                <filter name="borrador" string="Borrador" domain="[('state', '=', 'borrador')]"/>
-                <filter name="por_pagar" string="Por pagar" domain="[('state', '=', 'confirmado')]"/>
+                <field name="bulto_ids" string="Código de bulto" filter_domain="[('bulto_ids.name', 'ilike', self)]"/>
+                <filter name="calificacion" string="En calificación" domain="[('state', '=', 'calificacion')]"/>
+                <filter name="pend_factura" string="Pendiente factura" domain="[('state', '=', 'pendiente_factura')]"/>
+                <filter name="pend_pago" string="Pendiente pago" domain="[('state', '=', 'pendiente_pago')]"/>
                 <filter name="pagado" string="Pagado" domain="[('state', '=', 'pagado')]"/>
                 <filter name="no_cancelado" string="Sin cancelados" domain="[('state', '!=', 'cancelado')]"/>
                 <separator/>
-                <filter name="fecha" string="Fecha" date="fecha"/>
+                <filter name="fecha" string="Fecha de llegada" date="fecha_llegada"/>
                 <group>
                     <filter name="group_partner" string="Proveedor" context="{'group_by': 'partner_id'}"/>
-                    <filter name="group_mes" string="Mes" context="{'group_by': 'fecha:month'}"/>
-                    <filter name="group_semana" string="Semana" context="{'group_by': 'fecha:week'}"/>
-                    <filter name="group_state" string="Estado" context="{'group_by': 'state'}"/>
+                    <filter name="group_mes" string="Mes" context="{'group_by': 'fecha_llegada:month'}"/>
+                    <filter name="group_semana" string="Semana" context="{'group_by': 'fecha_llegada:week'}"/>
+                    <filter name="group_state" string="Estatus" context="{'group_by': 'state'}"/>
                 </group>
             </search>
         </field>
@@ -137,10 +201,10 @@
         <field name="name">balsamax.recepcion.pivot</field>
         <field name="model">balsamax.recepcion</field>
         <field name="arch" type="xml">
-            <pivot string="Análisis de recepciones" sample="1">
+            <pivot string="Madera verde recibida" sample="1">
                 <field name="partner_id" type="row"/>
-                <field name="fecha" interval="month" type="col"/>
-                <field name="bft_total" type="measure"/>
+                <field name="fecha_llegada" interval="month" type="col"/>
+                <field name="bft_pagar" type="measure"/>
                 <field name="monto_total" type="measure"/>
             </pivot>
         </field>
@@ -151,8 +215,8 @@
         <field name="model">balsamax.recepcion</field>
         <field name="arch" type="xml">
             <graph string="BFT recibidos" type="bar" sample="1">
-                <field name="fecha" interval="week"/>
-                <field name="bft_total" type="measure"/>
+                <field name="fecha_llegada" interval="week"/>
+                <field name="bft_aceptado" type="measure"/>
             </graph>
         </field>
     </record>
@@ -164,12 +228,12 @@
         <field name="context">{'search_default_no_cancelado': 1}</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Registre el primer viaje de madera verde</p>
-            <p>Cada recepción crea un lote MV que seguirá la madera en secado, taller y exportación.</p>
+            <p>Datos del viaje → bultos calificados → cierre de calificación → factura → pago.</p>
         </field>
     </record>
 
     <record id="balsamax_recepcion_analisis_action" model="ir.actions.act_window">
-        <field name="name">Análisis de madera verde</field>
+        <field name="name">Madera verde recibida</field>
         <field name="res_model">balsamax.recepcion</field>
         <field name="view_mode">pivot,graph,list</field>
         <field name="context">{'search_default_no_cancelado': 1}</field>

@@ -7,72 +7,86 @@ class TestRecepcion(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.proveedor = cls.env["res.partner"].create(
-            {"name": "Proveedor Balsa Prueba", "balsa_proveedor": True}
-        )
-        cls.otro = cls.env["res.partner"].create(
-            {"name": "Otro Proveedor", "balsa_proveedor": True}
-        )
+        cls.env.company.write({
+            "balsa_ancho_bulto": 45.0,
+            "balsa_ancho_pago_segunda": 43.0,
+            "balsa_descuento_segunda": 25.0,
+        })
+        cls.proveedor = cls.env["res.partner"].create({
+            "name": "Proveedor Balsa Prueba", "balsa_proveedor": True, "balsa_precio_bft": 0.54,
+        })
         cls.Recepcion = cls.env["balsamax.recepcion"]
-        cls.Anticipo = cls.env["balsamax.anticipo"]
 
-    def _recepcion(self, **vals):
-        base = {
+    def _recepcion(self, guia="SPF-T1", bultos=None):
+        bultos = bultos or [
+            {"calidad": "primera", "espesor_code": "15", "largo": 4, "plantillas": 22.4},
+            {"calidad": "segunda", "espesor_code": "20", "largo": 4, "plantillas": 10},
+            {"calidad": "rechazo", "espesor_code": "10", "largo": 4, "plantillas": 5},
+        ]
+        return self.Recepcion.create({
             "partner_id": self.proveedor.id,
-            "guia_spf": "SPF-TEST-%s" % self.Recepcion.search_count([]),
-            "bft_primera": 5000.0,
-            "bft_segunda": 500.0,
-            "precio_primera": 0.56,
-            "precio_segunda": 0.30,
-        }
-        base.update(vals)
-        return self.Recepcion.create(base)
+            "guia_spf": guia,
+            "bulto_ids": [(0, 0, b) for b in bultos],
+        })
 
-    def test_secuencia_y_totales(self):
+    def test_calculo_bft(self):
         rec = self._recepcion()
-        self.assertTrue(rec.name.startswith("MV-"))
-        self.assertAlmostEqual(rec.bft_total, 5500.0)
-        self.assertAlmostEqual(rec.monto_total, 5000 * 0.56 + 500 * 0.30)
-        self.assertAlmostEqual(rec.saldo_pagar, rec.monto_total)
+        primera, segunda, rechazo = rec.bulto_ids.sorted("id")
+        # Primera: 22.4 × 1.5 × 4 × 45 / 12 = 504
+        self.assertAlmostEqual(primera.bft, 504.0, places=3)
+        self.assertAlmostEqual(primera.bft_pagado, 504.0, places=3)
+        # Segunda física: 10 × 2 × 4 × 45 / 12 = 300 ; pagada: 10 × 2 × 4 × 43 / 12 × 0.75 = 215
+        self.assertAlmostEqual(segunda.bft, 300.0, places=3)
+        self.assertAlmostEqual(segunda.bft_pagado, 215.0, places=3)
+        # Rechazo: se mide (75) pero no se paga
+        self.assertAlmostEqual(rechazo.bft, 75.0, places=3)
+        self.assertEqual(rechazo.bft_pagado, 0.0)
+        self.assertAlmostEqual(rec.bft_pagar, 719.0, places=2)
+        self.assertAlmostEqual(rec.bft_ingreso, 879.0, places=2)
+        self.assertAlmostEqual(rec.precio_bft, 0.54)
+        self.assertAlmostEqual(rec.monto_total, round(719.0 * 0.54, 2))
 
-    def test_confirmar_exige_guia(self):
-        rec = self._recepcion(guia_spf=False)
+    def test_codigos_al_cerrar(self):
+        rec = self._recepcion()
+        self.assertTrue(all(b.name == "/" for b in rec.bulto_ids))
+        rec.action_cerrar_calificacion()
+        self.assertEqual(rec.state, "pendiente_factura")
+        primera, segunda, rechazo = rec.bulto_ids.sorted("id")
+        self.assertEqual(len(primera.name), 6)
+        self.assertTrue(primera.name.startswith("15"))
+        self.assertTrue(segunda.name.startswith("20"))
+        self.assertEqual(rechazo.name, "PNC")
+
+    def test_secuencia_por_espesor(self):
+        r1 = self._recepcion(guia="SPF-A")
+        r2 = self._recepcion(guia="SPF-B")
+        (r1 | r2).action_cerrar_calificacion()
+        c1 = r1.bulto_ids.filtered(lambda b: b.espesor_code == "15").name
+        c2 = r2.bulto_ids.filtered(lambda b: b.espesor_code == "15").name
+        self.assertEqual(int(c2[2:]), int(c1[2:]) + 1)
+
+    def test_cerrar_exige_guia(self):
+        rec = self._recepcion(guia=False)
         with self.assertRaises(UserError):
-            rec.action_confirmar()
-        rec.guia_spf = "SPF-OK"
-        rec.action_confirmar()
-        self.assertEqual(rec.state, "confirmado")
+            rec.action_cerrar_calificacion()
 
     def test_guia_duplicada(self):
-        self._recepcion(guia_spf="SPF-DUP")
+        self._recepcion(guia="SPF-DUP")
         with self.assertRaises(ValidationError):
-            self._recepcion(guia_spf="SPF-DUP")
+            self._recepcion(guia="SPF-DUP")
 
-    def test_anticipo_aplicado(self):
-        anticipo = self.Anticipo.create({"partner_id": self.proveedor.id, "monto": 1000.0})
-        anticipo.action_confirmar()
+    def test_anticipo_y_factura(self):
         rec = self._recepcion()
-        rec.write({"aplicacion_ids": [(0, 0, {"anticipo_id": anticipo.id, "monto": 600.0})]})
-        self.assertAlmostEqual(rec.monto_anticipo, 600.0)
-        self.assertAlmostEqual(rec.saldo_pagar, rec.monto_total - 600.0)
-        self.assertAlmostEqual(anticipo.saldo, 400.0)
+        rec.anticipo_monto = 100.0
+        self.assertAlmostEqual(rec.saldo_pagar, rec.monto_total - 100.0)
+        rec.action_cerrar_calificacion()
+        rec.action_crear_factura()
+        self.assertEqual(rec.state, "pendiente_pago")
+        self.assertEqual(rec.factura_id.move_type, "in_invoice")
+        self.assertAlmostEqual(rec.factura_id.invoice_line_ids.quantity, rec.bft_pagar, places=2)
 
-    def test_anticipo_no_excede_saldo(self):
-        anticipo = self.Anticipo.create({"partner_id": self.proveedor.id, "monto": 100.0})
-        anticipo.action_confirmar()
+    def test_no_cambiar_bulto_con_codigo(self):
         rec = self._recepcion()
-        with self.assertRaises(ValidationError):
-            rec.write({"aplicacion_ids": [(0, 0, {"anticipo_id": anticipo.id, "monto": 150.0})]})
-
-    def test_anticipo_otro_proveedor(self):
-        anticipo = self.Anticipo.create({"partner_id": self.otro.id, "monto": 100.0})
-        anticipo.action_confirmar()
-        rec = self._recepcion()
-        with self.assertRaises(ValidationError):
-            rec.write({"aplicacion_ids": [(0, 0, {"anticipo_id": anticipo.id, "monto": 50.0})]})
-
-    def test_no_eliminar_confirmado(self):
-        rec = self._recepcion()
-        rec.action_confirmar()
+        rec.action_cerrar_calificacion()
         with self.assertRaises(UserError):
-            rec.unlink()
+            rec.bulto_ids[0].espesor_code = "30"
