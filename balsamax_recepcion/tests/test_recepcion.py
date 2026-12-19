@@ -16,12 +16,13 @@ class TestRecepcion(TransactionCase):
             "name": "Proveedor Balsa Prueba", "balsa_proveedor": True, "balsa_precio_bft": 0.54,
         })
         cls.Recepcion = cls.env["balsamax.recepcion"]
+        cls.largo4 = cls.env.ref("balsamax_base.largo_4").id
 
     def _recepcion(self, guia="SPF-T1", bultos=None):
         bultos = bultos or [
-            {"calidad": "primera", "espesor_code": "15", "largo": 4, "plantillas": 22.4},
-            {"calidad": "segunda", "espesor_code": "20", "largo": 4, "plantillas": 10},
-            {"calidad": "rechazo", "espesor_code": "10", "largo": 4, "plantillas": 5},
+            {"calidad": "primera", "espesor_code": "15", "largo_id": self.largo4, "plantillas": 22.4},
+            {"calidad": "segunda", "espesor_code": "20", "largo_id": self.largo4, "plantillas": 10},
+            {"calidad": "rechazo", "espesor_code": "10", "largo_id": self.largo4, "plantillas": 5},
         ]
         return self.Recepcion.create({
             "partner_id": self.proveedor.id,
@@ -88,13 +89,13 @@ class TestRecepcion(TransactionCase):
         self.assertEqual(rec.factura_id.move_type, "in_invoice")
         self.assertAlmostEqual(rec.factura_id.invoice_line_ids.quantity, rec.bft_pagar, places=2)
 
-    def test_ancho_por_etiqueta(self):
-        rec = self._recepcion(guia="SPF-ANCHO", bultos=[
-            {"calidad": "primera", "espesor_code": "20", "largo": 4, "plantillas": 10, "ancho": 44},
+    def test_largo_3_pies(self):
+        largo3 = self.env.ref("balsamax_base.largo_3").id
+        rec = self._recepcion(guia="SPF-L3", bultos=[
+            {"calidad": "primera", "espesor_code": "20", "largo_id": largo3, "plantillas": 10},
         ])
-        # 10 × 2 × 4 × 44 / 12 = 293.333
-        self.assertAlmostEqual(rec.bulto_ids.bft, 293.333, places=3)
-        self.assertAlmostEqual(rec.bft_aceptado, 293.33, places=2)
+        # 10 × 2 × 3 × 45 / 12 = 225
+        self.assertAlmostEqual(rec.bulto_ids.bft, 225.0, places=3)
 
     def test_no_cambiar_bulto_con_codigo(self):
         rec = self._recepcion()

@@ -40,4 +40,11 @@
         <field name="name">Bloque liviano</field><field name="code">BL-LIV</field>
         <field name="etapa">bloque</field><field name="sequence">2</field>
     </record>
+    <!-- Largos de bulto: hoy 4 y 3 pies; se pueden agregar más en Configuración -->
+    <record id="largo_4" model="balsamax.largo">
+        <field name="pies">4</field><field name="sequence">1</field>
+    </record>
+    <record id="largo_3" model="balsamax.largo">
+        <field name="pies">3</field><field name="sequence">2</field>
+    </record>
 </odoo>

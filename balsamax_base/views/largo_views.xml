@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="balsamax_largo_view_list" model="ir.ui.view">
+        <field name="name">balsamax.largo.list</field>
+        <field name="model">balsamax.largo</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="pies"/>
+                <field name="name" readonly="1"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+    <record id="balsamax_largo_action" model="ir.actions.act_window">
+        <field name="name">Largos de bulto</field>
+        <field name="res_model">balsamax.largo</field>
+        <field name="view_mode">list</field>
+    </record>
+    <menuitem id="menu_balsamax_largo" name="Largos de bulto"
+              parent="menu_balsamax_config" action="balsamax_largo_action" sequence="25"/>
+</odoo>

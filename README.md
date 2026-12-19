@@ -25,17 +25,17 @@ Recepción (lote MV) → Secado (cámara) → Taller → Bloques → Contenedor
 
 ## De dónde sale el volumen
 
-El volumen **no** se toma de la guía. En planta se descarga el camión, se clasifica, se arman los bultos **separados por espesor y calidad** y a cada bulto se le pone una **etiqueta** con plantillas, espesor, ancho y largo. El volumen del viaje es la **suma de sus etiquetas**. La guía SPF (m³) se registra solo para comparar.
+El volumen **no** se toma de la guía. En planta se descarga el camión, se clasifica, se arman los bultos **separados por espesor y calidad** y a cada bulto se le pone una **etiqueta** con plantillas, espesor y largo. El volumen del viaje es la **suma de sus etiquetas**. La guía SPF (m³) se registra solo para comparar.
 
 ## Cálculo de volumen
 
 | Calidad | BFT real | BFT pagado |
 |---|---|---|
-| Primera | plantillas × espesor × largo × ancho / 12 | igual al real |
-| Segunda | plantillas × espesor × largo × ancho / 12 | plantillas × espesor × largo × 43 / 12 × (1 − 25 %) |
-| Rechazo (PNC) | plantillas × espesor × largo × ancho / 12 | 0 |
+| Primera | plantillas × espesor × largo × 45 / 12 | igual al real |
+| Segunda | plantillas × espesor × largo × 45 / 12 | plantillas × espesor × largo × 43 / 12 × (1 − 25 %) |
+| Rechazo (PNC) | plantillas × espesor × largo × 45 / 12 | 0 |
 
-El **ancho** se anota en cada etiqueta (por defecto 45").
+El ancho no se anota en la etiqueta: depende de la calidad (parámetros). El **largo** se elige de una lista (hoy 4 y 3 pies; se agregan más en Configuración ▸ Largos de bulto). Cada etiqueta pertenece a **un solo proveedor** (el del viaje). Cámara y lote no se registran en la recepción: los asigna el equipo de secado al cargar la cámara.
 
 **Se guardan los dos volúmenes** (real y pagado) en cada bulto y en cada recepción:
 

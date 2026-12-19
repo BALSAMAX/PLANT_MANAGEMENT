@@ -3,3 +3,5 @@ access_camara_user,camara user,model_balsamax_camara,group_balsamax_user,1,0,0,0
 access_camara_manager,camara manager,model_balsamax_camara,group_balsamax_manager,1,1,1,1
 access_categoria_user,categoria user,model_balsamax_categoria_madera,group_balsamax_user,1,0,0,0
 access_categoria_manager,categoria manager,model_balsamax_categoria_madera,group_balsamax_manager,1,1,1,1
+access_largo_user,largo user,model_balsamax_largo,group_balsamax_user,1,0,0,0
+access_largo_manager,largo manager,model_balsamax_largo,group_balsamax_manager,1,1,1,1

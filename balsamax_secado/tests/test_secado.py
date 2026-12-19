@@ -10,14 +10,15 @@ class TestSecado(TransactionCase):
         cls.env.company.write({
             "balsa_ancho_bulto": 45.0, "balsa_ancho_pago_segunda": 43.0, "balsa_descuento_segunda": 25.0,
         })
+        cls_largo4 = cls.env.ref("balsamax_base.largo_4").id
         prov = cls.env["res.partner"].create(
             {"name": "Prov Secado", "balsa_proveedor": True, "balsa_precio_bft": 0.55})
         cls.rec = cls.env["balsamax.recepcion"].create({
             "partner_id": prov.id, "guia_spf": "SPF-SEC-1",
             "bulto_ids": [
-                (0, 0, {"calidad": "primera", "espesor_code": "15", "largo": 4, "plantillas": 22.4}),
-                (0, 0, {"calidad": "primera", "espesor_code": "30", "largo": 4, "plantillas": 16}),
-                (0, 0, {"calidad": "segunda", "espesor_code": "20", "largo": 4, "plantillas": 10}),
+                (0, 0, {"calidad": "primera", "espesor_code": "15", "largo_id": cls_largo4, "plantillas": 22.4}),
+                (0, 0, {"calidad": "primera", "espesor_code": "30", "largo_id": cls_largo4, "plantillas": 16}),
+                (0, 0, {"calidad": "segunda", "espesor_code": "20", "largo_id": cls_largo4, "plantillas": 10}),
             ],
         })
         cls.rec.action_cerrar_calificacion()
